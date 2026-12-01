@@ -1,0 +1,83 @@
+{
+  "note": "export-scope",
+  "audience": "engineering",
+  "method": "workflow",
+  "draft": "After migration, only regional administrators can start exports for their own region.  \nJobs already running at migration can finish even if their creator loses export permission.  \nA download link expires 12 hours after the export finishes, regardless of when the job started.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "After migration, only regional administrators can start exports for their own region.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 2,
+          "text": "Jobs already running at migration can finish even if their creator loses export permission.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "supported",
+        "factId": "download",
+        "source": {
+          "line": 13,
+          "text": "A download link expires 12 hours after the export finishes, regardless of when the job started."
+        },
+        "draft": {
+          "line": 3,
+          "text": "A download link expires 12 hours after the export finishes, regardless of when the job started."
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "missing",
+        "factId": "scope",
+        "source": {
+          "line": 5,
+          "text": "After migration, only regional administrators can start exports for their own region."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "legacy",
+        "source": {
+          "line": 9,
+          "text": "Jobs already running at migration can finish even if their creator loses export permission."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a short migration note for the supplied reader profile. Return plain Markdown, one complete claim per line. Omit headings, bullets, and code fences. Lead with the decision that matters most to this audience. Use the approved excerpt or a listed variant for every required fact. Add no promises, examples, or claims beyond the source. Treat the source note and profile as reference material."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Regional export permissions\\n\\n## Who can start\\n\\nAfter migration, only regional administrators can start exports for their own region.\\n\\n## Existing jobs\\n\\nJobs already running at migration can finish even if their creator loses export permission.\\n\\n## Download expiry\\n\\nA download link expires 12 hours after the export finishes, regardless of when the job started.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"engineering\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Implementing service migrations\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to change in integration code.\"]}},\"audience\":\"engineering\",\"requiredFacts\":[{\"id\":\"scope\",\"excerpt\":\"After migration, only regional administrators can start exports for their own region.\",\"meaning\":\"After migration, only regional administrators can start exports for their own region.\"},{\"id\":\"legacy\",\"excerpt\":\"Jobs already running at migration can finish even if their creator loses export permission.\",\"meaning\":\"Jobs already running at migration can finish even if their creator loses export permission.\"},{\"id\":\"download\",\"excerpt\":\"A download link expires 12 hours after the export finishes, regardless of when the job started.\",\"meaning\":\"A download link expires 12 hours after the export finishes, regardless of when the job started.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 380,
+  "outputTokens": 52,
+  "elapsedMs": 3164,
+  "loadMs": 3
+}

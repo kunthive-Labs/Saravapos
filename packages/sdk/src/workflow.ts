@@ -146,8 +146,15 @@ function locate(body: EvidenceSpan[], fact: SourceFact): EvidenceSpan | undefine
   return candidates.length === 1 ? candidates[0] : undefined;
 }
 
-function allows(fact: SourceFact, wording: string): boolean {
-  return fact.excerpt === wording || !!fact.variants?.includes(wording);
+// Markdown hard-break spaces change layout, while evidence and approval retain the exact bytes.
+function sameWording(left: string, right: string): boolean {
+  return left.replace(/ +$/, '') === right.replace(/ +$/, '');
+}
+
+function allows(fact: SourceFact, wording: string, matches = sameWording): boolean {
+  return (
+    matches(fact.excerpt, wording) || !!fact.variants?.some((variant) => matches(variant, wording))
+  );
 }
 
 // Compare distinct literals so a paraphrase may repeat a version or timestamp.
@@ -210,6 +217,16 @@ export function reviewDraft(
   audience: string,
   draft: string,
 ): DraftReview {
+  return reviewWith(source, file, audience, draft, sameWording);
+}
+
+function reviewWith(
+  source: string,
+  file: FactFile,
+  audience: string,
+  draft: string,
+  matchesWording: typeof sameWording,
+): DraftReview {
   validateFacts(file);
   if (!file.audiences.includes(audience)) throw new Error('Unknown audience: ' + audience);
   const required = file.facts.filter((fact) => fact.audiences.includes(audience));
@@ -218,10 +235,10 @@ export function reviewDraft(
   const items: ReviewItem[] = [];
   const covered = new Set<string>();
   for (const passage of lines(draft).filter(({ text }) => text.trim())) {
-    const matches = required.filter((fact) => allows(fact, passage.text));
+    const matches = required.filter((fact) => allows(fact, passage.text, matchesWording));
     const conflicts = required.flatMap((fact) =>
       (fact.conflicts ?? [])
-        .filter((conflict) => conflict.text === passage.text)
+        .filter((conflict) => matchesWording(conflict.text, passage.text))
         .map((conflict) => ({ fact, conflict })),
     );
     if (matches.length === 1 && !conflicts.length) {
@@ -303,8 +320,19 @@ function validateApproval(value: unknown): Approval {
   }
   const facts = validateFacts(record.facts);
   const original = reviewDraft(record.source, facts, record.audience, record.draft);
-  if (!original.ok || !isDeepStrictEqual(record.review, original))
-    throw new Error('Invalid approval evidence.');
+  if (!original.ok || !isDeepStrictEqual(record.review, original)) {
+    // A pre-hard-break approval can become ambiguous under the new matcher.
+    // Authenticate its original evidence, then apply current rules to the release check.
+    const legacy = reviewWith(
+      record.source,
+      facts,
+      record.audience,
+      record.draft,
+      (a, b) => a === b,
+    );
+    if (!legacy.ok || !isDeepStrictEqual(record.review, legacy))
+      throw new Error('Invalid approval evidence.');
+  }
   return record as Approval;
 }
 

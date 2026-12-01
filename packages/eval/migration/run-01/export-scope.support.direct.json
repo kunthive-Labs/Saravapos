@@ -1,0 +1,71 @@
+{
+  "note": "export-scope",
+  "audience": "support",
+  "method": "direct",
+  "draft": "After migration, only regional administrators can start exports for their own region. Jobs already running at migration will complete even if their creator loses export permission. A download link expires 12 hours after the export finishes, regardless of when the job started.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "After migration, only regional administrators can start exports for their own region. Jobs already running at migration will complete even if their creator loses export permission. A download link expires 12 hours after the export finishes, regardless of when the job started."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "scope",
+        "source": {
+          "line": 5,
+          "text": "After migration, only regional administrators can start exports for their own region."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "legacy",
+        "source": {
+          "line": 9,
+          "text": "Jobs already running at migration can finish even if their creator loses export permission."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "download",
+        "source": {
+          "line": 13,
+          "text": "A download link expires 12 hours after the export finishes, regardless of when the job started."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Regional export permissions\\n\\n## Who can start\\n\\nAfter migration, only regional administrators can start exports for their own region.\\n\\n## Existing jobs\\n\\nJobs already running at migration can finish even if their creator loses export permission.\\n\\n## Download expiry\\n\\nA download link expires 12 hours after the export finishes, regardless of when the job started.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"support\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Answering service questions\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to tell a caller in an exceptional case.\"]}},\"audience\":\"support\",\"requiredFacts\":[{\"id\":\"scope\",\"excerpt\":\"After migration, only regional administrators can start exports for their own region.\",\"meaning\":\"After migration, only regional administrators can start exports for their own region.\"},{\"id\":\"legacy\",\"excerpt\":\"Jobs already running at migration can finish even if their creator loses export permission.\",\"meaning\":\"Jobs already running at migration can finish even if their creator loses export permission.\"},{\"id\":\"download\",\"excerpt\":\"A download link expires 12 hours after the export finishes, regardless of when the job started.\",\"meaning\":\"A download link expires 12 hours after the export finishes, regardless of when the job started.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 372,
+  "outputTokens": 50,
+  "elapsedMs": 2661,
+  "loadMs": 4
+}

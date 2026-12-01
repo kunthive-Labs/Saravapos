@@ -1,0 +1,71 @@
+{
+  "note": "delivery-retries",
+  "audience": "engineering",
+  "method": "direct",
+  "draft": "During the pilot, a response with status 429 schedules one retry after 90 seconds. A paused destination receives no retry, even if its last response had status 429. The team may expand the pilot in September, but has committed to no rollout date.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "During the pilot, a response with status 429 schedules one retry after 90 seconds. A paused destination receives no retry, even if its last response had status 429. The team may expand the pilot in September, but has committed to no rollout date."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "retry",
+        "source": {
+          "line": 5,
+          "text": "During the pilot, a response with status 429 schedules one retry after 90 seconds."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "pause",
+        "source": {
+          "line": 9,
+          "text": "A paused destination receives no retry, even if its last response had status 429."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "forecast",
+        "source": {
+          "line": 13,
+          "text": "The team may expand the pilot in September, but has committed to no rollout date."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Delivery retry rollout\\n\\n## Retry delay\\n\\nDuring the pilot, a response with status 429 schedules one retry after 90 seconds.\\n\\n## Paused destinations\\n\\nA paused destination receives no retry, even if its last response had status 429.\\n\\n## Rollout forecast\\n\\nThe team may expand the pilot in September, but has committed to no rollout date.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"engineering\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Implementing service migrations\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to change in integration code.\"]}},\"audience\":\"engineering\",\"requiredFacts\":[{\"id\":\"retry\",\"excerpt\":\"During the pilot, a response with status 429 schedules one retry after 90 seconds.\",\"meaning\":\"During the pilot, a response with status 429 schedules one retry after 90 seconds.\"},{\"id\":\"pause\",\"excerpt\":\"A paused destination receives no retry, even if its last response had status 429.\",\"meaning\":\"A paused destination receives no retry, even if its last response had status 429.\"},{\"id\":\"forecast\",\"excerpt\":\"The team may expand the pilot in September, but has committed to no rollout date.\",\"meaning\":\"The team may expand the pilot in September, but has committed to no rollout date.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 394,
+  "outputTokens": 58,
+  "elapsedMs": 3345,
+  "loadMs": 1
+}

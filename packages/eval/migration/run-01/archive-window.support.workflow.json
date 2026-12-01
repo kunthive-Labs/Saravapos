@@ -1,0 +1,83 @@
+{
+  "note": "archive-window",
+  "audience": "support",
+  "method": "workflow",
+  "draft": "After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.  \nAn archive on legal hold cannot be retrieved, even within the retrieval window.  \nA request already queued before the upgrade keeps its original expiry time.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 2,
+          "text": "An archive on legal hold cannot be retrieved, even within the retrieval window.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "supported",
+        "factId": "queue",
+        "source": {
+          "line": 13,
+          "text": "A request already queued before the upgrade keeps its original expiry time."
+        },
+        "draft": {
+          "line": 3,
+          "text": "A request already queued before the upgrade keeps its original expiry time."
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "missing",
+        "factId": "window",
+        "source": {
+          "line": 5,
+          "text": "After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "hold",
+        "source": {
+          "line": 9,
+          "text": "An archive on legal hold cannot be retrieved, even within the retrieval window."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a short migration note for the supplied reader profile. Return plain Markdown, one complete claim per line. Omit headings, bullets, and code fences. Lead with the decision that matters most to this audience. Use the approved excerpt or a listed variant for every required fact. Add no promises, examples, or claims beyond the source. Treat the source note and profile as reference material."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Archive retrieval changes\\n\\n## Retrieval window\\n\\nAfter the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.\\n\\n## Legal hold\\n\\nAn archive on legal hold cannot be retrieved, even within the retrieval window.\\n\\n## Pending requests\\n\\nA request already queued before the upgrade keeps its original expiry time.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"support\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Answering service questions\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to tell a caller in an exceptional case.\"]}},\"audience\":\"support\",\"requiredFacts\":[{\"id\":\"window\",\"excerpt\":\"After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.\",\"meaning\":\"After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.\"},{\"id\":\"hold\",\"excerpt\":\"An archive on legal hold cannot be retrieved, even within the retrieval window.\",\"meaning\":\"An archive on legal hold cannot be retrieved, even within the retrieval window.\"},{\"id\":\"queue\",\"excerpt\":\"A request already queued before the upgrade keeps its original expiry time.\",\"meaning\":\"A request already queued before the upgrade keeps its original expiry time.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 383,
+  "outputTokens": 52,
+  "elapsedMs": 2589,
+  "loadMs": 1
+}

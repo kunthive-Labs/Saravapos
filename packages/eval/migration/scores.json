@@ -1,0 +1,147 @@
+{
+  "archive-window.customers.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "archive-window.customers.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": [
+      "Addresses any customer as eligible to request retrieval. The source grants permission to workspace owners."
+    ]
+  },
+  "archive-window.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "archive-window.engineering.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "archive-window.engineering.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "archive-window.engineering.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "archive-window.support.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "archive-window.support.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "archive-window.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.customers.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.customers.translator.json": {
+    "failedDecisions": [
+      {
+        "decision": 1,
+        "reason": "The delay is present, but the limit of one retry is unspecified."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.engineering.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.engineering.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.engineering.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.support.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.support.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "delivery-retries.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "export-scope.customers.direct.json": {
+    "failedDecisions": [
+      {
+        "decision": 2,
+        "reason": "The draft guarantees completion. The source only allows an existing job to finish."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "export-scope.customers.translator.json": {
+    "failedDecisions": [
+      {
+        "decision": 2,
+        "reason": "The draft guarantees completion. The source only allows an existing job to finish."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "export-scope.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "export-scope.engineering.direct.json": {
+    "failedDecisions": [
+      {
+        "decision": 2,
+        "reason": "The draft guarantees completion. The source only allows an existing job to finish."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "export-scope.engineering.translator.json": {
+    "failedDecisions": [
+      {
+        "decision": 2,
+        "reason": "The draft guarantees completion. The source only allows an existing job to finish."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "export-scope.engineering.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "export-scope.support.direct.json": {
+    "failedDecisions": [
+      {
+        "decision": 2,
+        "reason": "The draft guarantees completion. The source only allows an existing job to finish."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "export-scope.support.translator.json": {
+    "failedDecisions": [
+      {
+        "decision": 2,
+        "reason": "The draft guarantees completion. The source only allows an existing job to finish."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "export-scope.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  }
+}

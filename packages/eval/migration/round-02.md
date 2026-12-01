@@ -1,0 +1,5 @@
+# Second held-out round
+
+Freeze six new fictional notes, three keyed scenarios per note, distractors and a one-fact update before generation. Only the initial source and fact list go to the model. Use the first round’s three methods, audience profiles, seed, model, settings and zero repairs. Analyze this batch separately because its checker includes the Markdown fix. Score each first draft against the established decision rubric with method names hidden. Record unsupported claims separately; the unit of comparison is a note, with three correlated audience drafts.
+
+For the human pilot, finish author reviews before testing readers. Each author and reader sees each note once, with methods balanced across participants within each audience. The reader outcome is correct responses over all assigned decisions; report unanswered decisions separately. The author outcomes are active minutes from source setup to sign-off and from receipt of a changed source to reapproval. Record timed phases, interruptions and provider waits separately. Keep raw observations, report medians per method and audience, and identify incomplete assignments.

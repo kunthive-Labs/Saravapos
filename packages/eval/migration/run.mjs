@@ -12,7 +12,9 @@ import {
   reviewDraft,
 } from '@saravapos/sdk';
 
-const cases = JSON.parse(await readFile(new URL('cases.json', import.meta.url), 'utf8'));
+const cases = JSON.parse(
+  await readFile(process.argv[3] ?? new URL('cases.json', import.meta.url), 'utf8'),
+);
 const model = 'qwen3:8b';
 const host = 'http://127.0.0.1:11434';
 const methods = ['translator', 'direct', 'workflow'];

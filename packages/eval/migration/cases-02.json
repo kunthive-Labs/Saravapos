@@ -1,0 +1,268 @@
+[
+  {
+    "id": "seat-transfers",
+    "title": "Seat transfer accounting",
+    "facts": [
+      [
+        "clock",
+        "Activation",
+        "A transferred seat starts counting against the receiving team only when the recipient accepts it."
+      ],
+      [
+        "cancel",
+        "Withdrawal",
+        "The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer."
+      ],
+      [
+        "invoice",
+        "Billing",
+        "Acceptance changes the next invoice; it does not recalculate an invoice already issued."
+      ]
+    ],
+    "decisions": [
+      [
+        "A transfer arrives on Tuesday and is accepted Thursday. When does it start counting for the receiving team?",
+        "Thursday",
+        "Tuesday",
+        "At the next invoice"
+      ],
+      [
+        "The recipient accepted a transfer ten minutes ago. Can the sending team withdraw it?",
+        "No",
+        "Yes, until midnight",
+        "Yes, until the next invoice"
+      ],
+      [
+        "An invoice was issued yesterday and the transfer was accepted today. Which invoice changes?",
+        "The next invoice only",
+        "Yesterday’s invoice only",
+        "Both invoices"
+      ]
+    ],
+    "update": [
+      "clock",
+      "A transferred seat starts counting against the receiving team when the invitation is sent, even before acceptance."
+    ]
+  },
+  {
+    "id": "snapshot-restore",
+    "title": "Snapshot restore eligibility",
+    "facts": [
+      [
+        "age",
+        "Age limit",
+        "An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts."
+      ],
+      [
+        "lock",
+        "Locked projects",
+        "A locked project cannot start a restore, regardless of snapshot age."
+      ],
+      [
+        "progress",
+        "In-progress restores",
+        "A restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed."
+      ]
+    ],
+    "decisions": [
+      [
+        "An owner starts a restore in an unlocked project exactly 72 hours after the snapshot. Is the snapshot eligible?",
+        "No",
+        "Yes, through the end of that hour",
+        "Yes, if the restore finishes immediately"
+      ],
+      [
+        "An owner wants to restore a 6-hour-old snapshot in a locked project. Can they start?",
+        "No",
+        "Yes",
+        "Only if it finishes within 72 hours"
+      ],
+      [
+        "An active restore crosses the age limit. What can support promise?",
+        "It may continue, with no guarantee of completion",
+        "It will finish successfully",
+        "It must stop immediately"
+      ]
+    ],
+    "update": [
+      "age",
+      "An owner may start a restore while the snapshot is less than 96 hours old; eligibility is checked when the restore starts."
+    ]
+  },
+  {
+    "id": "report-routing",
+    "title": "Scheduled report routing",
+    "facts": [
+      [
+        "future",
+        "New schedules",
+        "After cutover, new report schedules use the workspace destination unless the owner selects a different destination."
+      ],
+      [
+        "existing",
+        "Existing schedules",
+        "Existing schedules keep their saved destination, even when the workspace destination changes."
+      ],
+      [
+        "delivery",
+        "Failed delivery",
+        "A failed report delivery creates a visible warning; the service does not automatically resend the report."
+      ]
+    ],
+    "decisions": [
+      [
+        "The workspace default is North. An owner selects South for a new schedule after cutover. Where does it go?",
+        "South",
+        "North",
+        "Both destinations"
+      ],
+      [
+        "An existing schedule uses East. The workspace default becomes West. Where will the existing schedule send its next report?",
+        "East",
+        "West",
+        "Both destinations"
+      ],
+      [
+        "Yesterday’s scheduled delivery failed. What should the recipient expect from the service?",
+        "A warning and no automatic resend",
+        "An automatic resend only",
+        "A warning followed by an automatic resend"
+      ]
+    ],
+    "update": [
+      "delivery",
+      "A failed report delivery creates a visible warning and schedules one automatic resend."
+    ]
+  },
+  {
+    "id": "quota-rounding",
+    "title": "Storage quota measurement",
+    "facts": [
+      [
+        "unit",
+        "Billable units",
+        "For quota accounting, each uploaded file is rounded up separately to the next whole megabyte; a whole-megabyte file keeps its size."
+      ],
+      ["trash", "Trash", "Files in trash still count against quota until permanent deletion."],
+      [
+        "delay",
+        "Refresh",
+        "After permanent deletion, the quota display may take up to 30 minutes to reflect the change."
+      ]
+    ],
+    "decisions": [
+      [
+        "Two separate files of 0.4 MB each are uploaded. How much quota do they consume together?",
+        "2 MB",
+        "1 MB",
+        "0.8 MB"
+      ],
+      [
+        "A file moved to trash this morning is still there. Does it use quota?",
+        "Yes",
+        "No",
+        "Only for the first 30 minutes"
+      ],
+      [
+        "Five minutes after permanent deletion the old usage is still displayed. Is that within the stated refresh window?",
+        "Yes",
+        "No, the display must change immediately",
+        "No, deletion has failed"
+      ]
+    ],
+    "update": [
+      "delay",
+      "After permanent deletion, the quota display may take up to 60 minutes to reflect the change."
+    ]
+  },
+  {
+    "id": "calendar-freeze",
+    "title": "Calendar edit freeze",
+    "facts": [
+      [
+        "zone",
+        "Clock",
+        "The freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included."
+      ],
+      [
+        "scope",
+        "Affected edits",
+        "During the freeze, editors may rename a calendar but may not change its time zone."
+      ],
+      [
+        "draft",
+        "Saved drafts",
+        "A time-zone edit saved as a draft before the freeze still needs permission at publication time."
+      ]
+    ],
+    "decisions": [
+      [
+        "At exactly 18:00 UTC on March 12, 2028, an editor attempts to change the time zone. Is publication allowed?",
+        "No",
+        "Yes, until 18:01",
+        "Yes, until local midnight"
+      ],
+      [
+        "During the freeze an editor changes only the calendar name. Is this edit allowed?",
+        "Yes",
+        "No",
+        "Only if drafted before the freeze"
+      ],
+      [
+        "A time-zone edit drafted at 17:50 UTC is published at 18:05 UTC on the start date. Can the old draft bypass the freeze?",
+        "No",
+        "Yes",
+        "Only if it was saved twice"
+      ]
+    ],
+    "update": [
+      "zone",
+      "The freeze starts at 20:00 UTC on March 12, 2028, and its start instant is included."
+    ]
+  },
+  {
+    "id": "digest-opt-in",
+    "title": "Digest subscription migration",
+    "facts": [
+      [
+        "default",
+        "New subscriptions",
+        "New subscribers receive a weekly digest unless they explicitly choose daily delivery."
+      ],
+      [
+        "carry",
+        "Previous choices",
+        "Subscribers who already opted out remain opted out after migration."
+      ],
+      [
+        "trial",
+        "Preview",
+        "Daily delivery for guests is being considered; the team has promised neither availability nor a launch date."
+      ]
+    ],
+    "decisions": [
+      [
+        "A new subscriber accepts the default without selecting a cadence. Which digest do they receive?",
+        "Weekly",
+        "Daily",
+        "None"
+      ],
+      [
+        "An existing subscriber opted out before migration and takes no action. What happens?",
+        "They remain opted out",
+        "They start receiving a weekly digest",
+        "They must opt out again"
+      ],
+      [
+        "A guest asks for a promised date for daily delivery. What can support say?",
+        "It is being considered with no commitment",
+        "It is available now",
+        "It will launch next month"
+      ]
+    ],
+    "update": [
+      "default",
+      "New subscribers receive no digest until they explicitly choose weekly or daily delivery."
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "archive-window",
+    "title": "Archive retrieval changes",
+    "facts": [
+      [
+        "window",
+        "Retrieval window",
+        "After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created."
+      ],
+      [
+        "hold",
+        "Legal hold",
+        "An archive on legal hold cannot be retrieved, even within the retrieval window."
+      ],
+      [
+        "queue",
+        "Pending requests",
+        "A request already queued before the upgrade keeps its original expiry time."
+      ]
+    ],
+    "decisions": [
+      [
+        "An owner requests an ordinary archive 47 hours after creation following the upgrade.",
+        "Eligible."
+      ],
+      ["An owner requests a held archive after 6 hours.", "Ineligible because of the hold."],
+      [
+        "A request entered the queue before the upgrade. Does its expiry reset?",
+        "No, its original expiry applies."
+      ]
+    ]
+  },
+  {
+    "id": "delivery-retries",
+    "title": "Delivery retry rollout",
+    "facts": [
+      [
+        "retry",
+        "Retry delay",
+        "During the pilot, a response with status 429 schedules one retry after 90 seconds."
+      ],
+      [
+        "pause",
+        "Paused destinations",
+        "A paused destination receives no retry, even if its last response had status 429."
+      ],
+      [
+        "forecast",
+        "Rollout forecast",
+        "The team may expand the pilot in September, but has committed to no rollout date."
+      ]
+    ],
+    "decisions": [
+      [
+        "An active pilot destination returns 429. What follow-up is scheduled?",
+        "One retry after 90 seconds."
+      ],
+      ["A paused destination last returned 429. Does it get a retry?", "No."],
+      ["Can support promise a general rollout in September?", "No, expansion is tentative."]
+    ]
+  },
+  {
+    "id": "export-scope",
+    "title": "Regional export permissions",
+    "facts": [
+      [
+        "scope",
+        "Who can start",
+        "After migration, only regional administrators can start exports for their own region."
+      ],
+      [
+        "legacy",
+        "Existing jobs",
+        "Jobs already running at migration can finish even if their creator loses export permission."
+      ],
+      [
+        "download",
+        "Download expiry",
+        "A download link expires 12 hours after the export finishes, regardless of when the job started."
+      ]
+    ],
+    "decisions": [
+      ["Can a regional administrator start an export for another region?", "No."],
+      [
+        "What happens to a running job if its creator loses permission during migration?",
+        "It can finish."
+      ],
+      ["A job starts at 08:00 and finishes at 11:00. When does its link expire?", "23:00 that day."]
+    ]
+  }
+]

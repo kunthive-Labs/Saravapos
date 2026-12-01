@@ -73,6 +73,8 @@ jobs:
       - run: node packages/eval/migration/probes.mjs
       - run: node packages/eval/migration/replay.mjs packages/eval/migration/run-01
       - run: node packages/eval/migration/summarize.mjs packages/eval/migration/run-01 packages/eval/migration/scores.json
+      - run: node packages/eval/migration/summarize.mjs packages/eval/migration/run-02 packages/eval/migration/scores-02.json packages/eval/migration/cases-02.json
+      - run: python3 -B packages/eval/migration/study/test_study.py
       - name: Upload coverage artifact
         if: always()
         uses: actions/upload-artifact@v4

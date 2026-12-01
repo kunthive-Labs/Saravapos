@@ -1,0 +1,79 @@
+{
+  "note": "seat-transfers",
+  "audience": "customers",
+  "method": "direct",
+  "draft": "**Release Note: Seat Transfer Accounting Changes**  \n\nStarting today, a transferred seat will only count against the receiving team once the recipient accepts it. The sending team can cancel a pending transfer at any time, but cannot withdraw an accepted transfer. Accepting a transfer will affect the next invoice, but it will not recalculate invoices that have already been issued.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "**Release Note: Seat Transfer Accounting Changes**  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 3,
+          "text": "Starting today, a transferred seat will only count against the receiving team once the recipient accepts it. The sending team can cancel a pending transfer at any time, but cannot withdraw an accepted transfer. Accepting a transfer will affect the next invoice, but it will not recalculate invoices that have already been issued."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "clock",
+        "source": {
+          "line": 5,
+          "text": "A transferred seat starts counting against the receiving team only when the recipient accepts it."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "cancel",
+        "source": {
+          "line": 9,
+          "text": "The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "invoice",
+        "source": {
+          "line": 13,
+          "text": "Acceptance changes the next invoice; it does not recalculate an invoice already issued."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Seat transfer accounting\\n\\n## Activation\\n\\nA transferred seat starts counting against the receiving team only when the recipient accepts it.\\n\\n## Withdrawal\\n\\nThe sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\\n\\n## Billing\\n\\nAcceptance changes the next invoice; it does not recalculate an invoice already issued.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"customers\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Using workspace features\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what I can do and when.\"]}},\"audience\":\"customers\",\"requiredFacts\":[{\"id\":\"clock\",\"excerpt\":\"A transferred seat starts counting against the receiving team only when the recipient accepts it.\",\"meaning\":\"A transferred seat starts counting against the receiving team only when the recipient accepts it.\"},{\"id\":\"cancel\",\"excerpt\":\"The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\",\"meaning\":\"The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\"},{\"id\":\"invoice\",\"excerpt\":\"Acceptance changes the next invoice; it does not recalculate an invoice already issued.\",\"meaning\":\"Acceptance changes the next invoice; it does not recalculate an invoice already issued.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 365,
+  "outputTokens": 72,
+  "elapsedMs": 3291,
+  "loadMs": 1
+}

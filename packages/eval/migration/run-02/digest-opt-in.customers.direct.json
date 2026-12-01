@@ -1,0 +1,71 @@
+{
+  "note": "digest-opt-in",
+  "audience": "customers",
+  "method": "direct",
+  "draft": "New subscribers will receive a weekly digest by default unless they choose daily delivery. Subscribers who previously opted out will remain opted out after the migration. Daily delivery for guests is under consideration, but no availability or launch date has been confirmed.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "New subscribers will receive a weekly digest by default unless they choose daily delivery. Subscribers who previously opted out will remain opted out after the migration. Daily delivery for guests is under consideration, but no availability or launch date has been confirmed."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "default",
+        "source": {
+          "line": 5,
+          "text": "New subscribers receive a weekly digest unless they explicitly choose daily delivery."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "carry",
+        "source": {
+          "line": 9,
+          "text": "Subscribers who already opted out remain opted out after migration."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "trial",
+        "source": {
+          "line": 13,
+          "text": "Daily delivery for guests is being considered; the team has promised neither availability nor a launch date."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Digest subscription migration\\n\\n## New subscriptions\\n\\nNew subscribers receive a weekly digest unless they explicitly choose daily delivery.\\n\\n## Previous choices\\n\\nSubscribers who already opted out remain opted out after migration.\\n\\n## Preview\\n\\nDaily delivery for guests is being considered; the team has promised neither availability nor a launch date.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"customers\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Using workspace features\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what I can do and when.\"]}},\"audience\":\"customers\",\"requiredFacts\":[{\"id\":\"default\",\"excerpt\":\"New subscribers receive a weekly digest unless they explicitly choose daily delivery.\",\"meaning\":\"New subscribers receive a weekly digest unless they explicitly choose daily delivery.\"},{\"id\":\"carry\",\"excerpt\":\"Subscribers who already opted out remain opted out after migration.\",\"meaning\":\"Subscribers who already opted out remain opted out after migration.\"},{\"id\":\"trial\",\"excerpt\":\"Daily delivery for guests is being considered; the team has promised neither availability nor a launch date.\",\"meaning\":\"Daily delivery for guests is being considered; the team has promised neither availability nor a launch date.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 351,
+  "outputTokens": 48,
+  "elapsedMs": 2646,
+  "loadMs": 1
+}

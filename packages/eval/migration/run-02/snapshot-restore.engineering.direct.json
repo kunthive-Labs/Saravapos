@@ -1,0 +1,71 @@
+{
+  "note": "snapshot-restore",
+  "audience": "engineering",
+  "method": "direct",
+  "draft": "Engineering, you may initiate a snapshot restore if the snapshot is less than 72 hours old, and eligibility is checked at restore start. A locked project cannot start a restore, even if the snapshot is under 72 hours. If a restore is already in progress, it can continue once the snapshot reaches the age limit, but completion is not guaranteed.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "Engineering, you may initiate a snapshot restore if the snapshot is less than 72 hours old, and eligibility is checked at restore start. A locked project cannot start a restore, even if the snapshot is under 72 hours. If a restore is already in progress, it can continue once the snapshot reaches the age limit, but completion is not guaranteed."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "age",
+        "source": {
+          "line": 5,
+          "text": "An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "lock",
+        "source": {
+          "line": 9,
+          "text": "A locked project cannot start a restore, regardless of snapshot age."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "progress",
+        "source": {
+          "line": 13,
+          "text": "A restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Snapshot restore eligibility\\n\\n## Age limit\\n\\nAn owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts.\\n\\n## Locked projects\\n\\nA locked project cannot start a restore, regardless of snapshot age.\\n\\n## In-progress restores\\n\\nA restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"engineering\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Implementing service migrations\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to change in integration code.\"]}},\"audience\":\"engineering\",\"requiredFacts\":[{\"id\":\"age\",\"excerpt\":\"An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts.\",\"meaning\":\"An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts.\"},{\"id\":\"lock\",\"excerpt\":\"A locked project cannot start a restore, regardless of snapshot age.\",\"meaning\":\"A locked project cannot start a restore, regardless of snapshot age.\"},{\"id\":\"progress\",\"excerpt\":\"A restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed.\",\"meaning\":\"A restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 396,
+  "outputTokens": 73,
+  "elapsedMs": 3829,
+  "loadMs": 1
+}

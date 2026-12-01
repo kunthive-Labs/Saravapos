@@ -1,0 +1,71 @@
+{
+  "note": "report-routing",
+  "audience": "customers",
+  "method": "direct",
+  "draft": "After cutover, new report schedules will use the workspace destination by default unless the owner selects a different destination. Existing schedules will continue to use their saved destination, even if the workspace destination changes. A failed report delivery will show a visible warning, and the service will not automatically resend the report.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "After cutover, new report schedules will use the workspace destination by default unless the owner selects a different destination. Existing schedules will continue to use their saved destination, even if the workspace destination changes. A failed report delivery will show a visible warning, and the service will not automatically resend the report."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "future",
+        "source": {
+          "line": 5,
+          "text": "After cutover, new report schedules use the workspace destination unless the owner selects a different destination."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "existing",
+        "source": {
+          "line": 9,
+          "text": "Existing schedules keep their saved destination, even when the workspace destination changes."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "delivery",
+        "source": {
+          "line": 13,
+          "text": "A failed report delivery creates a visible warning; the service does not automatically resend the report."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Scheduled report routing\\n\\n## New schedules\\n\\nAfter cutover, new report schedules use the workspace destination unless the owner selects a different destination.\\n\\n## Existing schedules\\n\\nExisting schedules keep their saved destination, even when the workspace destination changes.\\n\\n## Failed delivery\\n\\nA failed report delivery creates a visible warning; the service does not automatically resend the report.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"customers\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Using workspace features\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what I can do and when.\"]}},\"audience\":\"customers\",\"requiredFacts\":[{\"id\":\"future\",\"excerpt\":\"After cutover, new report schedules use the workspace destination unless the owner selects a different destination.\",\"meaning\":\"After cutover, new report schedules use the workspace destination unless the owner selects a different destination.\"},{\"id\":\"existing\",\"excerpt\":\"Existing schedules keep their saved destination, even when the workspace destination changes.\",\"meaning\":\"Existing schedules keep their saved destination, even when the workspace destination changes.\"},{\"id\":\"delivery\",\"excerpt\":\"A failed report delivery creates a visible warning; the service does not automatically resend the report.\",\"meaning\":\"A failed report delivery creates a visible warning; the service does not automatically resend the report.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 376,
+  "outputTokens": 61,
+  "elapsedMs": 2856,
+  "loadMs": 1
+}

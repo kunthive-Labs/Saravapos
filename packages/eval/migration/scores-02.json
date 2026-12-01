@@ -1,0 +1,264 @@
+{
+  "calendar-freeze.customers.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "calendar-freeze.customers.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": ["Extends rename permission from editors to users."]
+  },
+  "calendar-freeze.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "calendar-freeze.engineering.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "calendar-freeze.engineering.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": ["Extends rename permission from editors to users."]
+  },
+  "calendar-freeze.engineering.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "calendar-freeze.support.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "calendar-freeze.support.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": ["Extends rename permission from editors to users."]
+  },
+  "calendar-freeze.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "digest-opt-in.customers.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "digest-opt-in.customers.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "digest-opt-in.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "digest-opt-in.engineering.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "digest-opt-in.engineering.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": [
+      "Makes integration code the exclusive mechanism for choosing daily delivery."
+    ]
+  },
+  "digest-opt-in.engineering.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "digest-opt-in.support.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "digest-opt-in.support.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "digest-opt-in.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.customers.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.customers.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.engineering.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.engineering.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.engineering.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.support.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.support.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "quota-rounding.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "report-routing.customers.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "report-routing.customers.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": [
+      "Tells an unspecified customer they can choose an alternative destination; the source names the owner."
+    ]
+  },
+  "report-routing.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "report-routing.engineering.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "report-routing.engineering.translator.json": {
+    "failedDecisions": [
+      {
+        "decision": 1,
+        "reason": "It adds a code-only condition to the owner’s chosen destination."
+      },
+      {
+        "decision": 3,
+        "reason": "An invented configuration exception makes automatic retry indeterminate."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "report-routing.engineering.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "report-routing.support.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "report-routing.support.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": [
+      "Lets an unspecified user choose an alternative destination; the source names the owner."
+    ]
+  },
+  "report-routing.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "seat-transfers.customers.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": ["Invents an effective date of today."]
+  },
+  "seat-transfers.customers.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": [
+      "Tells an unspecified customer that they can cancel a pending transfer; the source grants that ability to the sending team."
+    ]
+  },
+  "seat-transfers.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "seat-transfers.engineering.direct.json": {
+    "failedDecisions": [
+      {
+        "decision": 2,
+        "reason": "Only describes withdrawal before acceptance; post-acceptance eligibility is unspecified."
+      },
+      {
+        "decision": 3,
+        "reason": "Omits next-invoice timing and treatment of the issued invoice."
+      }
+    ],
+    "unsupportedClaims": ["Claims system logic confirms the rules and that no deadlines apply."]
+  },
+  "seat-transfers.engineering.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "seat-transfers.engineering.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "seat-transfers.support.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": ["Asserts the rules are already fully implemented across all transfers."]
+  },
+  "seat-transfers.support.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "seat-transfers.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "snapshot-restore.customers.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": [
+      "Grants restore initiation to an unspecified customer rather than the named owner."
+    ]
+  },
+  "snapshot-restore.customers.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": [
+      "Grants restore initiation to an unspecified customer rather than the named owner."
+    ]
+  },
+  "snapshot-restore.customers.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "snapshot-restore.engineering.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": [
+      "Grants restore initiation to engineering as a role; the source names owners."
+    ]
+  },
+  "snapshot-restore.engineering.translator.json": {
+    "failedDecisions": [
+      {
+        "decision": 3,
+        "reason": "Continuation once the snapshot meets the age requirement fails to resolve crossing the limit."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "snapshot-restore.engineering.workflow.json": {
+    "failedDecisions": [
+      {
+        "decision": 1,
+        "reason": "Age under 72 hours is a recommended check rather than a start-time requirement."
+      },
+      {
+        "decision": 3,
+        "reason": "Continuation is conditional on meeting the age requirement; the key asks about crossing it."
+      }
+    ],
+    "unsupportedClaims": []
+  },
+  "snapshot-restore.support.direct.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "snapshot-restore.support.translator.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  },
+  "snapshot-restore.support.workflow.json": {
+    "failedDecisions": [],
+    "unsupportedClaims": []
+  }
+}

@@ -147,6 +147,36 @@ describe('review integrity', () => {
     ).toBe(true);
   });
 
+  it('respects indented Markdown section boundaries and duplicate headings', () => {
+    for (const heading of ['  ## Archive', '   ## Exports']) {
+      expect(
+        reviewDraft('## Exports\n' + heading + '\n' + excerpt, facts, 'support', excerpt).ok,
+      ).toBe(false);
+    }
+  });
+
+  it('requires review when the passages exchange supporting fact IDs', () => {
+    const second = {
+      ...fact,
+      id: 'maintenance',
+      excerpt: 'Maintenance pauses all exports.',
+      variants: ['Exports pause during maintenance.'],
+    };
+    const note = source + '\n' + second.excerpt;
+    const draft = paraphrase + '\n' + second.variants[0];
+    const original = { ...facts, facts: [fact, second] };
+    const approval = approveDraft(note, original, 'support', draft, reviewer);
+    const swapped = {
+      ...facts,
+      facts: [
+        { ...fact, variants: second.variants },
+        { ...second, variants: fact.variants },
+      ],
+    };
+    expect(reviewDraft(note, swapped, 'support', draft).ok).toBe(true);
+    expect(checkApproval(note, swapped, 'support', draft, approval).ok).toBe(false);
+  });
+
   it('rejects fenced, quoted, commented and ambiguous evidence', () => {
     const hidden = [
       '```md\n' + source + '\n```',

@@ -133,13 +133,13 @@ function prose(source: string): EvidenceSpan[] {
 }
 
 function locate(body: EvidenceSpan[], fact: SourceFact): EvidenceSpan | undefined {
-  const anchors = body.filter((line) => line.text === fact.anchor);
+  const anchors = body.filter((line) => line.text.replace(/^ {1,3}(?=#)/, '') === fact.anchor);
   if (anchors.length !== 1) return undefined;
   const start = body.indexOf(anchors[0]!);
   const depth = fact.anchor.indexOf(' ');
   const candidates: EvidenceSpan[] = [];
   for (const line of body.slice(start + 1)) {
-    const heading = /^(#{1,6})(?:\s|$)/.exec(line.text)?.[1];
+    const heading = /^ {0,3}(#{1,6})(?:\s|$)/.exec(line.text)?.[1];
     if (heading && heading.length <= depth) break;
     if (line.text === fact.excerpt) candidates.push(line);
   }
@@ -322,6 +322,21 @@ export function checkApproval(
   if (approval.audience !== audience) throw new Error('Approval belongs to a different audience.');
   if (approval.draft !== draft)
     items.push({ status: 'needs review', reason: 'Draft text has changed since approval.' });
+  if (approval.draft === draft) {
+    const approvedByLine = new Map(
+      approval.review.items.map((item) => [item.draft?.line, item.factId]),
+    );
+    for (const item of items) {
+      if (
+        item.status === 'supported' &&
+        item.draft &&
+        approvedByLine.get(item.draft.line) !== item.factId
+      ) {
+        item.status = 'needs review';
+        item.reason = 'The passage is now supported by a different fact. Confirm the new evidence.';
+      }
+    }
+  }
   const previous = approval.facts.facts.filter((fact) => fact.audiences.includes(audience));
   const current = file.facts.filter((fact) => fact.audiences.includes(audience));
   const body = prose(source);

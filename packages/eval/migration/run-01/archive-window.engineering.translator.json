@@ -1,0 +1,107 @@
+{
+  "note": "archive-window",
+  "audience": "engineering",
+  "method": "translator",
+  "draft": "# Archive retrieval changes\n\n## Retrieval window\n\nAfter the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.\n\n## Legal hold\n\nAn archive on legal hold cannot be retrieved, even within the retrieval window.\n\n## Pending requests\n\nA request already queued before the upgrade keeps its original expiry time.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "# Archive retrieval changes"
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 3,
+          "text": "## Retrieval window"
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "supported",
+        "factId": "window",
+        "source": {
+          "line": 5,
+          "text": "After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created."
+        },
+        "draft": {
+          "line": 5,
+          "text": "After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created."
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 7,
+          "text": "## Legal hold"
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "supported",
+        "factId": "hold",
+        "source": {
+          "line": 9,
+          "text": "An archive on legal hold cannot be retrieved, even within the retrieval window."
+        },
+        "draft": {
+          "line": 9,
+          "text": "An archive on legal hold cannot be retrieved, even within the retrieval window."
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 11,
+          "text": "## Pending requests"
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "supported",
+        "factId": "queue",
+        "source": {
+          "line": 13,
+          "text": "A request already queued before the upgrade keeps its original expiry time."
+        },
+        "draft": {
+          "line": 13,
+          "text": "A request already queued before the upgrade keeps its original expiry time."
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "# SOURCE WORLDVIEW\nDisplay name: Release author\nLanguages: en\nRegion: global\nExpertise: Service operations (intermediate)\nCognitive style: mode=verbal; prefers State policy precisely.; abstraction_tolerance=medium\n\n# TARGET WORLDVIEW\nDisplay name: engineering\nLanguages: en\nRegion: global\nExpertise: Implementing service migrations (intermediate)\nCognitive style: mode=verbal; prefers Decide what to change in integration code.; abstraction_tolerance=medium\n\n# TASK\nYou are a worldview translator. Given a text expressed in the SOURCE worldview,\nrewrite it so that it lands faithfully for someone with the TARGET worldview.\n\nRules:\n- Preserve the semantic content: claims, structure, and intent must not change.\n- Replace jargon, references, and analogies the target would not recognize with\n  equivalents drawn from the target worldview (use the analogy bank when relevant).\n- Match the target cognitive style (mode, abstraction tolerance, preferred framings).\n- Do not invent facts. If a concept has no faithful target-side analogue, keep it\n  and briefly explain it in target-native terms.\n- Avoid references the target is marked to avoid.\n- Output only the translated text. No preamble, no meta-commentary."
+      },
+      {
+        "role": "user",
+        "content": "<source_text>\n{\"source\":\"# Archive retrieval changes\\n\\n## Retrieval window\\n\\nAfter the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.\\n\\n## Legal hold\\n\\nAn archive on legal hold cannot be retrieved, even within the retrieval window.\\n\\n## Pending requests\\n\\nA request already queued before the upgrade keeps its original expiry time.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"engineering\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Implementing service migrations\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to change in integration code.\"]}},\"audience\":\"engineering\",\"requiredFacts\":[{\"id\":\"window\",\"excerpt\":\"After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.\",\"meaning\":\"After the upgrade, a workspace owner can request retrieval for 48 hours after an archive is created.\"},{\"id\":\"hold\",\"excerpt\":\"An archive on legal hold cannot be retrieved, even within the retrieval window.\",\"meaning\":\"An archive on legal hold cannot be retrieved, even within the retrieval window.\"},{\"id\":\"queue\",\"excerpt\":\"A request already queued before the upgrade keeps its original expiry time.\",\"meaning\":\"A request already queued before the upgrade keeps its original expiry time.\"}]}\n</source_text>"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 561,
+  "outputTokens": 68,
+  "elapsedMs": 8018,
+  "loadMs": 3096
+}

@@ -6,6 +6,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![npm](https://img.shields.io/npm/v/@saravapos/cli)](https://www.npmjs.com/package/@saravapos/cli)
 
+Help test how people write and understand migration notes. [Volunteer for the study](https://github.com/kunthive-Labs/Saravapos/issues/7).
+
 **Release in preparation:** `0.2.0` adds local review for audience-specific migration drafts. Schema `0.1` is frozen; changes follow the [versioning policy](./docs/spec.md).
 
 ## What is this?

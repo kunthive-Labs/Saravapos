@@ -177,6 +177,14 @@ describe('review integrity', () => {
     expect(checkApproval(note, swapped, 'support', draft, approval).ok).toBe(false);
   });
 
+  it('matches Markdown hard breaks without changing evidence spans or approval identity', () => {
+    const formatted = paraphrase + '  ';
+    const approval = approveDraft(source, facts, 'support', formatted, reviewer);
+    expect(approval.review.items[0]?.draft?.text).toBe(formatted);
+    expect(checkApproval(source, facts, 'support', paraphrase, approval).ok).toBe(false);
+    expect(reviewDraft(source, facts, 'support', '    ' + paraphrase).ok).toBe(false);
+  });
+
   it('rejects fenced, quoted, commented and ambiguous evidence', () => {
     const hidden = [
       '```md\n' + source + '\n```',

@@ -146,8 +146,16 @@ function locate(body: EvidenceSpan[], fact: SourceFact): EvidenceSpan | undefine
   return candidates.length === 1 ? candidates[0] : undefined;
 }
 
+// Markdown hard-break spaces change layout, while evidence and approval retain the exact bytes.
+function sameWording(left: string, right: string): boolean {
+  return left.replace(/ +$/, '') === right.replace(/ +$/, '');
+}
+
 function allows(fact: SourceFact, wording: string): boolean {
-  return fact.excerpt === wording || !!fact.variants?.includes(wording);
+  return (
+    sameWording(fact.excerpt, wording) ||
+    !!fact.variants?.some((variant) => sameWording(variant, wording))
+  );
 }
 
 // Compare distinct literals so a paraphrase may repeat a version or timestamp.
@@ -221,7 +229,7 @@ export function reviewDraft(
     const matches = required.filter((fact) => allows(fact, passage.text));
     const conflicts = required.flatMap((fact) =>
       (fact.conflicts ?? [])
-        .filter((conflict) => conflict.text === passage.text)
+        .filter((conflict) => sameWording(conflict.text, passage.text))
         .map((conflict) => ({ fact, conflict })),
     );
     if (matches.length === 1 && !conflicts.length) {

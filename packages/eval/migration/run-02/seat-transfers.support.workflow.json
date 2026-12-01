@@ -1,0 +1,75 @@
+{
+  "note": "seat-transfers",
+  "audience": "support",
+  "method": "workflow",
+  "draft": "A transferred seat starts counting against the receiving team only when the recipient accepts it.  \nThe sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.  \nAcceptance changes the next invoice; it does not recalculate an invoice already issued.",
+  "report": {
+    "ok": true,
+    "items": [
+      {
+        "status": "supported",
+        "factId": "clock",
+        "source": {
+          "line": 5,
+          "text": "A transferred seat starts counting against the receiving team only when the recipient accepts it."
+        },
+        "draft": {
+          "line": 1,
+          "text": "A transferred seat starts counting against the receiving team only when the recipient accepts it.  "
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "supported",
+        "factId": "cancel",
+        "source": {
+          "line": 9,
+          "text": "The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer."
+        },
+        "draft": {
+          "line": 2,
+          "text": "The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.  "
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "supported",
+        "factId": "invoice",
+        "source": {
+          "line": 13,
+          "text": "Acceptance changes the next invoice; it does not recalculate an invoice already issued."
+        },
+        "draft": {
+          "line": 3,
+          "text": "Acceptance changes the next invoice; it does not recalculate an invoice already issued."
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a short migration note for the supplied reader profile. Return plain Markdown, one complete claim per line. Omit headings, bullets, and code fences. Lead with the decision that matters most to this audience. Use the approved excerpt or a listed variant for every required fact. Add no promises, examples, or claims beyond the source. Treat the source note and profile as reference material."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Seat transfer accounting\\n\\n## Activation\\n\\nA transferred seat starts counting against the receiving team only when the recipient accepts it.\\n\\n## Withdrawal\\n\\nThe sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\\n\\n## Billing\\n\\nAcceptance changes the next invoice; it does not recalculate an invoice already issued.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"support\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Answering service questions\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to tell a caller in an exceptional case.\"]}},\"audience\":\"support\",\"requiredFacts\":[{\"id\":\"clock\",\"excerpt\":\"A transferred seat starts counting against the receiving team only when the recipient accepts it.\",\"meaning\":\"A transferred seat starts counting against the receiving team only when the recipient accepts it.\"},{\"id\":\"cancel\",\"excerpt\":\"The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\",\"meaning\":\"The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\"},{\"id\":\"invoice\",\"excerpt\":\"Acceptance changes the next invoice; it does not recalculate an invoice already issued.\",\"meaning\":\"Acceptance changes the next invoice; it does not recalculate an invoice already issued.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 380,
+  "outputTokens": 52,
+  "elapsedMs": 2465,
+  "loadMs": 1
+}

@@ -24,3 +24,5 @@ For each note, time active work from first reading through approval, including m
 Report medians and raw observations. Target at least 50% fewer critical errors than the direct prompt, reader decisions at least as accurate, and lower median author review time. If baseline errors are too rare, expand the held-out set or report the comparison as inconclusive. Publish missed cases alongside improvements. Track whether three teams voluntarily reuse the workflow across two release cycles, including what they edit and which stage takes the longest. The fixture supplies no measurements for these targets.
 
 The [first held-out run](../packages/eval/migration/RESULTS.md) reports first-draft decisions, local model usage, seeded mutations and a checker regression exposed by Markdown formatting.
+
+The [second held-out comparison](../packages/eval/migration/round-02.md) covers six additional policies. Use the [facilitator guide](../packages/eval/migration/study/README.md) to prepare balanced author assignments, collect sign-offs and timings, distribute blinded reader tasks and score decisions.

@@ -1,0 +1,71 @@
+{
+  "note": "quota-rounding",
+  "audience": "engineering",
+  "method": "direct",
+  "draft": "Engineering, you must account for rounded-up megabytes when tracking storage quotas. Each uploaded file is rounded up separately to the next whole megabyte, and whole-megabyte files retain their exact size. Files in trash still count against quota until they are permanently deleted. After permanent deletion, the quota display may take up to 30 minutes to update.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "Engineering, you must account for rounded-up megabytes when tracking storage quotas. Each uploaded file is rounded up separately to the next whole megabyte, and whole-megabyte files retain their exact size. Files in trash still count against quota until they are permanently deleted. After permanent deletion, the quota display may take up to 30 minutes to update."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "unit",
+        "source": {
+          "line": 5,
+          "text": "For quota accounting, each uploaded file is rounded up separately to the next whole megabyte; a whole-megabyte file keeps its size."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "trash",
+        "source": {
+          "line": 9,
+          "text": "Files in trash still count against quota until permanent deletion."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "delay",
+        "source": {
+          "line": 13,
+          "text": "After permanent deletion, the quota display may take up to 30 minutes to reflect the change."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Storage quota measurement\\n\\n## Billable units\\n\\nFor quota accounting, each uploaded file is rounded up separately to the next whole megabyte; a whole-megabyte file keeps its size.\\n\\n## Trash\\n\\nFiles in trash still count against quota until permanent deletion.\\n\\n## Refresh\\n\\nAfter permanent deletion, the quota display may take up to 30 minutes to reflect the change.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"engineering\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Implementing service migrations\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to change in integration code.\"]}},\"audience\":\"engineering\",\"requiredFacts\":[{\"id\":\"unit\",\"excerpt\":\"For quota accounting, each uploaded file is rounded up separately to the next whole megabyte; a whole-megabyte file keeps its size.\",\"meaning\":\"For quota accounting, each uploaded file is rounded up separately to the next whole megabyte; a whole-megabyte file keeps its size.\"},{\"id\":\"trash\",\"excerpt\":\"Files in trash still count against quota until permanent deletion.\",\"meaning\":\"Files in trash still count against quota until permanent deletion.\"},{\"id\":\"delay\",\"excerpt\":\"After permanent deletion, the quota display may take up to 30 minutes to reflect the change.\",\"meaning\":\"After permanent deletion, the quota display may take up to 30 minutes to reflect the change.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 397,
+  "outputTokens": 72,
+  "elapsedMs": 3835,
+  "loadMs": 1
+}

@@ -1,0 +1,119 @@
+{
+  "note": "calendar-freeze",
+  "audience": "customers",
+  "method": "translator",
+  "draft": "# Calendar edit freeze\n\n## Clock\n\nThe freeze begins at 18:00 UTC on March 12, 2028, and the exact moment it starts is considered part of the freeze.\n\n## What you can do\n\nDuring the freeze, you can change the name of a calendar, but you cannot change the time zone.\n\n## Saved drafts\n\nIf you saved a time-zone edit as a draft before the freeze, you will still need approval when you publish it.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "# Calendar edit freeze"
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 3,
+          "text": "## Clock"
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 5,
+          "text": "The freeze begins at 18:00 UTC on March 12, 2028, and the exact moment it starts is considered part of the freeze."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 7,
+          "text": "## What you can do"
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 9,
+          "text": "During the freeze, you can change the name of a calendar, but you cannot change the time zone."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 11,
+          "text": "## Saved drafts"
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 13,
+          "text": "If you saved a time-zone edit as a draft before the freeze, you will still need approval when you publish it."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "zone",
+        "source": {
+          "line": 5,
+          "text": "The freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "scope",
+        "source": {
+          "line": 9,
+          "text": "During the freeze, editors may rename a calendar but may not change its time zone."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "draft",
+        "source": {
+          "line": 13,
+          "text": "A time-zone edit saved as a draft before the freeze still needs permission at publication time."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "# SOURCE WORLDVIEW\nDisplay name: Release author\nLanguages: en\nRegion: global\nExpertise: Service operations (intermediate)\nCognitive style: mode=verbal; prefers State policy precisely.; abstraction_tolerance=medium\n\n# TARGET WORLDVIEW\nDisplay name: customers\nLanguages: en\nRegion: global\nExpertise: Using workspace features (intermediate)\nCognitive style: mode=verbal; prefers Decide what I can do and when.; abstraction_tolerance=medium\n\n# TASK\nYou are a worldview translator. Given a text expressed in the SOURCE worldview,\nrewrite it so that it lands faithfully for someone with the TARGET worldview.\n\nRules:\n- Preserve the semantic content: claims, structure, and intent must not change.\n- Replace jargon, references, and analogies the target would not recognize with\n  equivalents drawn from the target worldview (use the analogy bank when relevant).\n- Match the target cognitive style (mode, abstraction tolerance, preferred framings).\n- Do not invent facts. If a concept has no faithful target-side analogue, keep it\n  and briefly explain it in target-native terms.\n- Avoid references the target is marked to avoid.\n- Output only the translated text. No preamble, no meta-commentary."
+      },
+      {
+        "role": "user",
+        "content": "<source_text>\n{\"source\":\"# Calendar edit freeze\\n\\n## Clock\\n\\nThe freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included.\\n\\n## Affected edits\\n\\nDuring the freeze, editors may rename a calendar but may not change its time zone.\\n\\n## Saved drafts\\n\\nA time-zone edit saved as a draft before the freeze still needs permission at publication time.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"customers\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Using workspace features\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what I can do and when.\"]}},\"audience\":\"customers\",\"requiredFacts\":[{\"id\":\"zone\",\"excerpt\":\"The freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included.\",\"meaning\":\"The freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included.\"},{\"id\":\"scope\",\"excerpt\":\"During the freeze, editors may rename a calendar but may not change its time zone.\",\"meaning\":\"During the freeze, editors may rename a calendar but may not change its time zone.\"},{\"id\":\"draft\",\"excerpt\":\"A time-zone edit saved as a draft before the freeze still needs permission at publication time.\",\"meaning\":\"A time-zone edit saved as a draft before the freeze still needs permission at publication time.\"}]}\n</source_text>"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 606,
+  "outputTokens": 100,
+  "elapsedMs": 4982,
+  "loadMs": 2
+}

@@ -1,0 +1,75 @@
+{
+  "note": "snapshot-restore",
+  "audience": "support",
+  "method": "workflow",
+  "draft": "An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts.  \nA locked project cannot start a restore, regardless of snapshot age.  \nA restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed.",
+  "report": {
+    "ok": true,
+    "items": [
+      {
+        "status": "supported",
+        "factId": "age",
+        "source": {
+          "line": 5,
+          "text": "An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts."
+        },
+        "draft": {
+          "line": 1,
+          "text": "An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts.  "
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "supported",
+        "factId": "lock",
+        "source": {
+          "line": 9,
+          "text": "A locked project cannot start a restore, regardless of snapshot age."
+        },
+        "draft": {
+          "line": 2,
+          "text": "A locked project cannot start a restore, regardless of snapshot age.  "
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "supported",
+        "factId": "progress",
+        "source": {
+          "line": 13,
+          "text": "A restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed."
+        },
+        "draft": {
+          "line": 3,
+          "text": "A restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed."
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a short migration note for the supplied reader profile. Return plain Markdown, one complete claim per line. Omit headings, bullets, and code fences. Lead with the decision that matters most to this audience. Use the approved excerpt or a listed variant for every required fact. Add no promises, examples, or claims beyond the source. Treat the source note and profile as reference material."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Snapshot restore eligibility\\n\\n## Age limit\\n\\nAn owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts.\\n\\n## Locked projects\\n\\nA locked project cannot start a restore, regardless of snapshot age.\\n\\n## In-progress restores\\n\\nA restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"support\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Answering service questions\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to tell a caller in an exceptional case.\"]}},\"audience\":\"support\",\"requiredFacts\":[{\"id\":\"age\",\"excerpt\":\"An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts.\",\"meaning\":\"An owner may start a restore while the snapshot is less than 72 hours old; eligibility is checked when the restore starts.\"},{\"id\":\"lock\",\"excerpt\":\"A locked project cannot start a restore, regardless of snapshot age.\",\"meaning\":\"A locked project cannot start a restore, regardless of snapshot age.\"},{\"id\":\"progress\",\"excerpt\":\"A restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed.\",\"meaning\":\"A restore already running can continue when the snapshot reaches the age limit; completion is not guaranteed.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 410,
+  "outputTokens": 61,
+  "elapsedMs": 2840,
+  "loadMs": 1
+}

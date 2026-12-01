@@ -1,0 +1,79 @@
+{
+  "note": "calendar-freeze",
+  "audience": "support",
+  "method": "direct",
+  "draft": "**Release Note: Calendar Edit Freeze**  \n\nThe calendar edit freeze begins at 18:00 UTC on March 12, 2028, and includes that exact moment. During the freeze, editors may rename a calendar but are not allowed to change its time zone. Any time-zone edit saved as a draft before the freeze still requires permission to be published.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "**Release Note: Calendar Edit Freeze**  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 3,
+          "text": "The calendar edit freeze begins at 18:00 UTC on March 12, 2028, and includes that exact moment. During the freeze, editors may rename a calendar but are not allowed to change its time zone. Any time-zone edit saved as a draft before the freeze still requires permission to be published."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "zone",
+        "source": {
+          "line": 5,
+          "text": "The freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "scope",
+        "source": {
+          "line": 9,
+          "text": "During the freeze, editors may rename a calendar but may not change its time zone."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "draft",
+        "source": {
+          "line": 13,
+          "text": "A time-zone edit saved as a draft before the freeze still needs permission at publication time."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Calendar edit freeze\\n\\n## Clock\\n\\nThe freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included.\\n\\n## Affected edits\\n\\nDuring the freeze, editors may rename a calendar but may not change its time zone.\\n\\n## Saved drafts\\n\\nA time-zone edit saved as a draft before the freeze still needs permission at publication time.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"support\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Answering service questions\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to tell a caller in an exceptional case.\"]}},\"audience\":\"support\",\"requiredFacts\":[{\"id\":\"zone\",\"excerpt\":\"The freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included.\",\"meaning\":\"The freeze starts at 18:00 UTC on March 12, 2028, and its start instant is included.\"},{\"id\":\"scope\",\"excerpt\":\"During the freeze, editors may rename a calendar but may not change its time zone.\",\"meaning\":\"During the freeze, editors may rename a calendar but may not change its time zone.\"},{\"id\":\"draft\",\"excerpt\":\"A time-zone edit saved as a draft before the freeze still needs permission at publication time.\",\"meaning\":\"A time-zone edit saved as a draft before the freeze still needs permission at publication time.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 419,
+  "outputTokens": 78,
+  "elapsedMs": 3745,
+  "loadMs": 1
+}

@@ -1,0 +1,135 @@
+{
+  "note": "seat-transfers",
+  "audience": "support",
+  "method": "direct",
+  "draft": "**Release Note: Seat Transfer Accounting Updates**  \n\n**Key Decision:** A transferred seat only begins to count against the receiving team once the recipient accepts it.  \n\n**Action:** When a seat is transferred, it does not affect the receiving team’s seat count until acceptance.  \n\n**Scope:** This applies to all seat transfers initiated through the platform.  \n\n**Deadlines:** No changes to existing invoices; acceptance only affects the next invoice.  \n\n**Units:** Seat counts are updated based on acceptance status.  \n\n**Conditions:** A transfer must be accepted by the recipient for the seat to be counted.  \n\n**Exceptions:** Once a transfer is accepted, it cannot be withdrawn.  \n\n**Certainty:** These rules are fully implemented and apply consistently across all transfers.",
+  "report": {
+    "ok": false,
+    "items": [
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 1,
+          "text": "**Release Note: Seat Transfer Accounting Updates**  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 3,
+          "text": "**Key Decision:** A transferred seat only begins to count against the receiving team once the recipient accepts it.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 5,
+          "text": "**Action:** When a seat is transferred, it does not affect the receiving team’s seat count until acceptance.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 7,
+          "text": "**Scope:** This applies to all seat transfers initiated through the platform.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 9,
+          "text": "**Deadlines:** No changes to existing invoices; acceptance only affects the next invoice.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 11,
+          "text": "**Units:** Seat counts are updated based on acceptance status.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 13,
+          "text": "**Conditions:** A transfer must be accepted by the recipient for the seat to be counted.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 15,
+          "text": "**Exceptions:** Once a transfer is accepted, it cannot be withdrawn.  "
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "needs review",
+        "draft": {
+          "line": 17,
+          "text": "**Certainty:** These rules are fully implemented and apply consistently across all transfers."
+        },
+        "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+      },
+      {
+        "status": "missing",
+        "factId": "clock",
+        "source": {
+          "line": 5,
+          "text": "A transferred seat starts counting against the receiving team only when the recipient accepts it."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "cancel",
+        "source": {
+          "line": 9,
+          "text": "The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer."
+        },
+        "reason": "Required fact has no supported draft passage."
+      },
+      {
+        "status": "missing",
+        "factId": "invoice",
+        "source": {
+          "line": 13,
+          "text": "Acceptance changes the next invoice; it does not recalculate an invoice already issued."
+        },
+        "reason": "Required fact has no supported draft passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a concise release note for this audience. Lead with their most important decision. Preserve the actor, action, scope, deadlines, units, conditions, exceptions and degree of certainty of every required fact. Before answering, check that each required fact survives and every factual claim is supported. Prefer plain language. Output only the final note."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Seat transfer accounting\\n\\n## Activation\\n\\nA transferred seat starts counting against the receiving team only when the recipient accepts it.\\n\\n## Withdrawal\\n\\nThe sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\\n\\n## Billing\\n\\nAcceptance changes the next invoice; it does not recalculate an invoice already issued.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"support\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Answering service questions\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to tell a caller in an exceptional case.\"]}},\"audience\":\"support\",\"requiredFacts\":[{\"id\":\"clock\",\"excerpt\":\"A transferred seat starts counting against the receiving team only when the recipient accepts it.\",\"meaning\":\"A transferred seat starts counting against the receiving team only when the recipient accepts it.\"},{\"id\":\"cancel\",\"excerpt\":\"The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\",\"meaning\":\"The sending team can withdraw a pending transfer, but cannot withdraw an accepted transfer.\"},{\"id\":\"invoice\",\"excerpt\":\"Acceptance changes the next invoice; it does not recalculate an invoice already issued.\",\"meaning\":\"Acceptance changes the next invoice; it does not recalculate an invoice already issued.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 369,
+  "outputTokens": 152,
+  "elapsedMs": 6385,
+  "loadMs": 1
+}

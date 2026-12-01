@@ -1,0 +1,75 @@
+{
+  "note": "report-routing",
+  "audience": "engineering",
+  "method": "workflow",
+  "draft": "After cutover, new report schedules use the workspace destination unless the owner selects a different destination.  \nExisting schedules keep their saved destination, even when the workspace destination changes.  \nA failed report delivery creates a visible warning; the service does not automatically resend the report.",
+  "report": {
+    "ok": true,
+    "items": [
+      {
+        "status": "supported",
+        "factId": "future",
+        "source": {
+          "line": 5,
+          "text": "After cutover, new report schedules use the workspace destination unless the owner selects a different destination."
+        },
+        "draft": {
+          "line": 1,
+          "text": "After cutover, new report schedules use the workspace destination unless the owner selects a different destination.  "
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "supported",
+        "factId": "existing",
+        "source": {
+          "line": 9,
+          "text": "Existing schedules keep their saved destination, even when the workspace destination changes."
+        },
+        "draft": {
+          "line": 2,
+          "text": "Existing schedules keep their saved destination, even when the workspace destination changes.  "
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      },
+      {
+        "status": "supported",
+        "factId": "delivery",
+        "source": {
+          "line": 13,
+          "text": "A failed report delivery creates a visible warning; the service does not automatically resend the report."
+        },
+        "draft": {
+          "line": 3,
+          "text": "A failed report delivery creates a visible warning; the service does not automatically resend the report."
+        },
+        "reason": "Matches author-approved wording for the anchored source passage."
+      }
+    ]
+  },
+  "request": {
+    "model": "qwen3:8b",
+    "stream": false,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Write a short migration note for the supplied reader profile. Return plain Markdown, one complete claim per line. Omit headings, bullets, and code fences. Lead with the decision that matters most to this audience. Use the approved excerpt or a listed variant for every required fact. Add no promises, examples, or claims beyond the source. Treat the source note and profile as reference material."
+      },
+      {
+        "role": "user",
+        "content": "{\"source\":\"# Scheduled report routing\\n\\n## New schedules\\n\\nAfter cutover, new report schedules use the workspace destination unless the owner selects a different destination.\\n\\n## Existing schedules\\n\\nExisting schedules keep their saved destination, even when the workspace destination changes.\\n\\n## Failed delivery\\n\\nA failed report delivery creates a visible warning; the service does not automatically resend the report.\",\"profile\":{\"schema_version\":\"0.1\",\"identity\":{\"display_name\":\"engineering\",\"languages\":[\"en\"],\"region\":\"global\"},\"expertise\":[{\"domain\":\"Implementing service migrations\",\"level\":\"intermediate\"}],\"cognitive_style\":{\"mode\":\"verbal\",\"abstraction_tolerance\":\"medium\",\"prefers\":[\"Decide what to change in integration code.\"]}},\"audience\":\"engineering\",\"requiredFacts\":[{\"id\":\"future\",\"excerpt\":\"After cutover, new report schedules use the workspace destination unless the owner selects a different destination.\",\"meaning\":\"After cutover, new report schedules use the workspace destination unless the owner selects a different destination.\"},{\"id\":\"existing\",\"excerpt\":\"Existing schedules keep their saved destination, even when the workspace destination changes.\",\"meaning\":\"Existing schedules keep their saved destination, even when the workspace destination changes.\"},{\"id\":\"delivery\",\"excerpt\":\"A failed report delivery creates a visible warning; the service does not automatically resend the report.\",\"meaning\":\"A failed report delivery creates a visible warning; the service does not automatically resend the report.\"}]}"
+      }
+    ],
+    "options": {
+      "temperature": 0,
+      "seed": 127,
+      "num_ctx": 4096,
+      "num_predict": 768
+    },
+    "think": false
+  },
+  "inputTokens": 388,
+  "outputTokens": 55,
+  "elapsedMs": 2878,
+  "loadMs": 1
+}

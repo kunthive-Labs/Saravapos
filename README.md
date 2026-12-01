@@ -23,6 +23,8 @@ Saravapos closes that gap. You describe a person's worldview — their expertise
 
 ## Try the migration review
 
+[Present the five-minute demo](./docs/demo-handoff.md) with a live CLI run or a screen-share of the source, drafts and review findings.
+
 From a checkout with Node 20+ and the pinned pnpm installed, run:
 
 ```sh

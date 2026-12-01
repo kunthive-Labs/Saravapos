@@ -9,6 +9,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
+import fidelity
 import author
 import study
 
@@ -64,6 +65,21 @@ class StudyRehearsal(unittest.TestCase):
                     final.write_text((folder / "candidate.md").read_text())
                     study.save(folder / "signoff.json", dict(sha256=study.digest(final),
                                activeSeconds=dict.fromkeys(study.PHASES[:3], 60)))
+            fidelity.packet(root, "update")
+            blinded = root / "fidelity-update"
+            for reviewer in ("first", "second"):
+                path = next((blinded / reviewer).glob("*.json"))
+                response = study.read(path)
+                self.assertEqual(set(response), {"source", "draft", "audience", "complete", "findings"})
+                response["complete"] = True
+                study.save(path, response)
+            self.assertEqual(fidelity.compare(root, "update"), [dict(code="D001", first=[], second=[])])
+            roster_entry = next(r for r in roster if r["participant"] == first["participant"])
+            roster_entry["status"] = "withdrawn"
+            study.csv_write(root / "roster.csv", roster[0].keys(), roster)
+            self.assertEqual(fidelity.compare(root, "update"), [])
+            roster_entry["status"] = "enrolled"
+            study.csv_write(root / "roster.csv", roster[0].keys(), roster)
             study.readers(root)
             readers = [a for a in assignments if a["kind"] == "readers"]
             for a in readers:

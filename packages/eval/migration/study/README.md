@@ -51,3 +51,21 @@ python3 packages/eval/migration/study/study.py summarize /tmp/migration-pilot-01
 The report includes each anonymous observation and raw counts per method and audience. Primary decision accuracy is correct / assigned, including blanks as misses. Also report correct / answered, unanswered counts, recruitment and withdrawals. Use the assigned denominator for enrolled participants and report unfilled slots separately when a block is incomplete. For author time, compare median active initial minutes and update minutes separately. Include completed counts with each median. Timing files retain individual phase durations and pauses. Results before enrollment or collection are administrative counts and must never be presented as human outcomes.
 
 Compare methods within audience and report differences by note, including missed cases. Decisions from one person or repeated versions of one note are correlated. For the first block, publish raw counts and describe uncertainty; a larger trial should specify a sample size using the pilot's between-author, between-reader and between-note variation. Have two independent reviewers score final drafts for critical factual errors separately from reader responses and reconcile disagreements. The pilot targets are at least as accurate reader decisions, lower median initial author review time, and at least 50% fewer critical errors than the strong prompt.
+
+## Independent factual review
+
+After the intended initial sign-offs, create a snapshot with `python3 packages/eval/migration/study/fidelity.py packet SESSION initial`. Repeat separately for the update phase. Record the eligible signed draft count and any incomplete assignments. Give one independent reviewer only the first folder and the other only the second. Keep the code key with the facilitator. Reviewers who helped generate or edit the drafts should sit out this assessment.
+
+Each reviewer compares the draft with the supplied policy. For every distinct factual error add one object to findings, using the fields below. Record one primary category per error. Count an error as critical when it could change a reader’s release decision. For an omission use an empty passage and identify the missing condition in the reason. For an added promise quote the source passage that defines the actual limits. Leave findings empty for a clean draft. Set complete to true after reviewing the whole draft.
+
+```json
+{
+  "category": "certainty",
+  "critical": true,
+  "source": "exact source excerpt",
+  "passage": "exact draft excerpt",
+  "reason": "Explain which decision could change."
+}
+```
+
+The categories are date_or_quantity, scope, exception, certainty and unsupported_claim. Rate style separately. Once both reviews are complete, run `python3 packages/eval/migration/study/fidelity.py compare SESSION initial` to get the paired findings. Resolve differences while the method labels are still hidden. Save one agreed finding per distinct error, keep both original judgments, then use key.json and facilitator.json to group the agreed counts by method and audience. Report critical errors and drafts reviewed in each group. A paired report contains sensitive excerpts and stays with the facilitator. On withdrawal, retrieve or remove distributed copies as required by the participant's consent.

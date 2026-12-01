@@ -2,6 +2,7 @@
 import argparse
 import json
 import secrets
+import tempfile
 from pathlib import Path
 
 from study import DATA, digest, enrollment, policy, read, save, signed
@@ -27,17 +28,26 @@ def packet(root, phase):
         raise ValueError("No eligible signed drafts in this phase.")
     secrets.SystemRandom().shuffle(documents)
     destination = root / ("fidelity-" + phase)
-    destination.mkdir(mode=0o700)
-    key = {}
-    for reviewer in ("first", "second"):
-        (destination / reviewer).mkdir()
-    for index, (a, fingerprint, source, draft) in enumerate(documents, 1):
-        code = f"D{index:03}"
-        key[code] = dict(task=a["task"], sha256=fingerprint)
+    if destination.exists():
+        raise FileExistsError(destination)
+    # Publish both reviewer folders and the key together, even if a write fails.
+    with tempfile.TemporaryDirectory(dir=root) as temporary:
+        staged = Path(temporary) / "packet"
+        staged.mkdir(mode=0o700)
+        key = {}
         for reviewer in ("first", "second"):
-            save(destination / reviewer / (code + ".json"), dict(
-                audience=a["role"], source=source, draft=draft, complete=False, findings=[]))
-    save(destination / "key.json", key)
+            (staged / reviewer).mkdir()
+        for index, (a, fingerprint, source, draft) in enumerate(documents, 1):
+            code = f"D{index:03}"
+            key[code] = dict(task=a["task"], sha256=fingerprint, forms={})
+            for reviewer in ("first", "second"):
+                token = secrets.token_hex(16)
+                key[code]["forms"][reviewer] = token
+                save(staged / reviewer / (code + ".json"), dict(
+                    form=token, audience=a["role"], source=source, draft=draft,
+                    complete=False, findings=[]))
+        save(staged / "key.json", key)
+        staged.rename(destination)
 
 
 def compare(root, phase):
@@ -58,16 +68,19 @@ def compare(root, phase):
         findings = []
         for reviewer in ("first", "second"):
             row = read(directory / reviewer / (code + ".json"))
+            if row.get("form") != entry["forms"][reviewer]:
+                raise ValueError("Review form belongs to another assignment: " + reviewer + "/" + code)
             if row["complete"] is not True or not isinstance(row["findings"], list):
                 raise ValueError("Incomplete review: " + reviewer + "/" + code)
             if (row["source"], row["draft"], row["audience"]) != (source, original.read_text(), a["role"]):
                 raise ValueError("Review material changed: " + code)
             for f in row["findings"]:
-                if (f["category"] not in CATEGORIES or type(f["critical"]) is not bool
+                if (not isinstance(f, dict) or not {"category","critical","reason","source","passage"} <= f.keys()
+                        or f["category"] not in CATEGORIES or type(f["critical"]) is not bool
                         or not isinstance(f["reason"], str) or not f["reason"].strip()
                         or not isinstance(f["source"], str) or not f["source"].strip()
                         or f["source"] not in source or not isinstance(f["passage"], str)
-                        or f["passage"] not in row["draft"]):
+                        or (f["passage"] and not f["passage"].strip()) or f["passage"] not in row["draft"]):
                     raise ValueError("Invalid finding: " + reviewer + "/" + code)
             findings.append(row["findings"])
         results.append(dict(code=code, first=findings[0], second=findings[1]))

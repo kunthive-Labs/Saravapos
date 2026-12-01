@@ -65,15 +65,38 @@ class StudyRehearsal(unittest.TestCase):
                     final.write_text((folder / "candidate.md").read_text())
                     study.save(folder / "signoff.json", dict(sha256=study.digest(final),
                                activeSeconds=dict.fromkeys(study.PHASES[:3], 60)))
+            with patch.object(fidelity, "save", side_effect=OSError("write failed")), self.assertRaises(OSError):
+                fidelity.packet(root, "update")
+            self.assertFalse((root / "fidelity-update").exists())
             fidelity.packet(root, "update")
             blinded = root / "fidelity-update"
             for reviewer in ("first", "second"):
                 path = next((blinded / reviewer).glob("*.json"))
                 response = study.read(path)
-                self.assertEqual(set(response), {"source", "draft", "audience", "complete", "findings"})
+                self.assertEqual(set(response), {"form", "source", "draft", "audience", "complete", "findings"})
                 response["complete"] = True
                 study.save(path, response)
             self.assertEqual(fidelity.compare(root, "update"), [dict(code="D001", first=[], second=[])])
+            first_path = blinded / "first" / "D001.json"
+            second_path = blinded / "second" / "D001.json"
+            independent = study.read(second_path)
+            study.save(second_path, study.read(first_path))
+            with self.assertRaisesRegex(ValueError, "another assignment"):
+                fidelity.compare(root, "update")
+            quote = independent["source"].splitlines()[-1]
+            finding = dict(category="exception", critical=True, source=quote,
+                           passage="", reason="Synthetic omission for form validation.")
+            independent["findings"] = [finding]
+            study.save(second_path, independent)
+            self.assertEqual(fidelity.compare(root, "update")[0]["second"], [finding])
+            finding["passage"] = "fabricated quote"
+            study.save(second_path, independent)
+            with self.assertRaisesRegex(ValueError, "Invalid finding"):
+                fidelity.compare(root, "update")
+            independent["findings"] = []
+            study.save(second_path, independent)
+            with self.assertRaises(FileExistsError):
+                fidelity.packet(root, "update")
             roster_entry = next(r for r in roster if r["participant"] == first["participant"])
             roster_entry["status"] = "withdrawn"
             study.csv_write(root / "roster.csv", roster[0].keys(), roster)

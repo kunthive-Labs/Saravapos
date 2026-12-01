@@ -56,6 +56,8 @@ Compare methods within audience and report differences by note, including missed
 
 After the intended initial sign-offs, create a snapshot with `python3 packages/eval/migration/study/fidelity.py packet SESSION initial`. Repeat separately for the update phase. Record the eligible signed draft count and any incomplete assignments. Give one independent reviewer only the first folder and the other only the second. Keep the code key with the facilitator. Reviewers who helped generate or edit the drafts should sit out this assessment.
 
+Return each completed file under its original filename in its assigned reviewer folder. Keep the opaque form ID intact so the facilitator can detect a copied or misplaced response.
+
 Each reviewer compares the draft with the supplied policy. For every distinct factual error add one object to findings, using the fields below. Record one primary category per error. Count an error as critical when it could change a reader’s release decision. For an omission use an empty passage and identify the missing condition in the reason. For an added promise quote the source passage that defines the actual limits. Leave findings empty for a clean draft. Set complete to true after reviewing the whole draft.
 
 ```json

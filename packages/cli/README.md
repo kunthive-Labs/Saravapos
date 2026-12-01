@@ -149,3 +149,16 @@ pnpm dev:cli -- --help     # run the CLI without building
 pnpm --filter @saravapos/cli build
 pnpm smoke:cli             # exercise the built CLI without paid API calls
 ```
+
+## Review a migration draft
+
+Run `pnpm demo:migration` from the checkout to follow three audiences through a policy change with local fixtures. The `workflow` commands write JSON reports to standard output. Use `generate` to produce a candidate, `review` to inspect paired source and draft passages, `approve` to save a named revision, and `check` to gate release of one audience’s draft. Run the check for each required audience.
+
+| Exit | Meaning                                                    |
+| ---: | ---------------------------------------------------------- |
+|    0 | The requested operation succeeded and its report is clean. |
+|    1 | Passages or approval need review.                          |
+|    2 | Inputs or local history could not be processed.            |
+|    3 | Provider generation failed.                                |
+
+See the [fixture walkthrough](../../examples/migration/README.md) for commands, evidence and approval records.

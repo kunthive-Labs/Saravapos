@@ -1,3 +1,4 @@
+import { createWorkflowCommand } from './commands/workflow.js';
 import { Command } from 'commander';
 import { translateCommand } from './commands/translate.js';
 import { validateCommand } from './commands/validate.js';
@@ -20,6 +21,7 @@ export function createProgram(version: string): Command {
   program.addCommand(initCommand);
   program.addCommand(listProvidersCommand);
   program.addCommand(createDoctorCommand(version));
+  program.addCommand(createWorkflowCommand());
 
   program
     .command('version')

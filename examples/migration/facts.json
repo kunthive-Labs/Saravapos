@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "audiences": ["engineering", "support", "customers"],
+  "facts": [
+    {
+      "id": "write-cutoff",
+      "anchor": "## Writes",
+      "excerpt": "New writes can use API v1 before May 1, 2027 at 00:00 UTC and require API v2 from that time onward.",
+      "meaning": "API v1 permits new writes strictly before May 1, 2027 at 00:00 UTC. New writes require API v2 at and after the cutoff.",
+      "audiences": ["engineering", "support", "customers"],
+      "variants": [
+        "For new writes, API v1 is allowed before May 1, 2027 at 00:00 UTC. At that instant and afterward, use API v2.",
+        "If someone needs to write a new record, they can use API v1 before May 1, 2027 at 00:00 UTC. Starting then, they must use API v2.",
+        "You can create records with API v1 before May 1, 2027 at 00:00 UTC. From that moment, create records with API v2."
+      ],
+      "conflicts": [
+        {
+          "text": "All your records will migrate automatically.",
+          "reason": "The source sets API cutoffs and token compatibility. It gives no guarantee that records will migrate automatically.",
+          "status": "unsupported"
+        }
+      ]
+    },
+    {
+      "id": "read-cutoff",
+      "anchor": "## Reads",
+      "excerpt": "Existing records remain readable through API v1 until July 1, 2027 at 00:00 UTC, when v1 reads end.",
+      "meaning": "API v1 permits reads of existing records strictly before July 1, 2027 at 00:00 UTC. Those reads end at the cutoff.",
+      "audiences": ["engineering", "support", "customers"],
+      "variants": [
+        "Existing records can be read through API v1 before July 1, 2027 at 00:00 UTC. At that instant, v1 reads end.",
+        "Can I still read an existing record? Yes, through API v1 before July 1, 2027 at 00:00 UTC. At that time, v1 reads end.",
+        "You can view your existing records through API v1 before July 1, 2027 at 00:00 UTC. Access to those records through v1 ends at that time."
+      ],
+      "conflicts": [
+        {
+          "text": "API v1 shuts down May 1.",
+          "reason": "This also implies reads stop in May. API v1 still permits reads of existing records until the July cutoff.",
+          "status": "changed"
+        }
+      ]
+    },
+    {
+      "id": "tokens",
+      "anchor": "## Access tokens",
+      "excerpt": "Existing access tokens work with API v2.",
+      "meaning": "Existing access tokens are compatible with API v2.",
+      "audiences": ["engineering", "support", "customers"],
+      "variants": [
+        "Reuse existing access tokens with API v2.",
+        "Customers can keep their existing access tokens for API v2.",
+        "Your current access tokens work with API v2."
+      ]
+    }
+  ]
+}

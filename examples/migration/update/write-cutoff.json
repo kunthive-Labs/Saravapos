@@ -1,0 +1,19 @@
+{
+  "id": "write-cutoff",
+  "anchor": "## Writes",
+  "excerpt": "New writes can use API v1 before May 8, 2027 at 00:00 UTC and require API v2 from that time onward.",
+  "meaning": "API v1 permits new writes strictly before May 8, 2027 at 00:00 UTC. New writes require API v2 at and after the cutoff.",
+  "audiences": ["engineering", "support", "customers"],
+  "variants": [
+    "For new writes, API v1 is allowed before May 8, 2027 at 00:00 UTC. At that instant and afterward, use API v2.",
+    "If someone needs to write a new record, they can use API v1 before May 8, 2027 at 00:00 UTC. Starting then, they must use API v2.",
+    "You can create records with API v1 before May 8, 2027 at 00:00 UTC. From that moment, create records with API v2."
+  ],
+  "conflicts": [
+    {
+      "text": "All your records will migrate automatically.",
+      "reason": "The source sets API cutoffs and token compatibility. It gives no guarantee that records will migrate automatically.",
+      "status": "unsupported"
+    }
+  ]
+}

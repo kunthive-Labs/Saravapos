@@ -20,6 +20,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "demo:migration": "pnpm build && node scripts/migration-demo.mjs",
     "smoke:cli": "pnpm build && node scripts/smoke-cli.mjs",
     "verify:release": "pnpm build && node scripts/verify-release.mjs",
     "validate:profiles": "vitest run profiles.test --reporter=verbose",

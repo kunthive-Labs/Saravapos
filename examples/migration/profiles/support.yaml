@@ -1,0 +1,17 @@
+schema_version: '0.1'
+identity:
+  display_name: Customer support specialist
+  languages: [en]
+  region: global
+expertise:
+  - domain: Resolving customer access questions
+    level: advanced
+  - domain: API integration
+    level: intermediate
+cognitive_style:
+  mode: verbal
+  abstraction_tolerance: medium
+  prefers:
+    - Lead with a direct answer about reading an existing record.
+    - Give a separate answer for someone creating a new record.
+    - Explain what customers can do with their current tokens.

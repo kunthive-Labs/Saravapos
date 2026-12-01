@@ -62,3 +62,28 @@ To choose a strategy by measured quality, see the `eval compare` A/B harness and
 prompt-tuning loop in [`CONTRIBUTING.md`](../../CONTRIBUTING.md#evals).
 
 See `examples/basic.ts` for a runnable end-to-end script.
+
+## Review a migration draft
+
+The opt-in workflow accepts a Markdown source, a version 1 JSON fact file and a schema 0.1 audience profile. From the repository root, this example generates a support candidate using the same provider adapter as `translate`:
+
+```ts
+import { readFile } from 'node:fs/promises';
+import { resolveAdapter } from '@saravapos/adapters';
+import { generateWorkflowDraft, loadProfile, validateFacts } from '@saravapos/sdk';
+
+const dir = 'examples/migration';
+const source = await readFile(dir + '/source.md', 'utf8');
+const facts = validateFacts(JSON.parse(await readFile(dir + '/facts.json', 'utf8')));
+const profile = await loadProfile(dir + '/profiles/support.yaml');
+const { draft, report } = await generateWorkflowDraft({
+  source,
+  facts,
+  profile,
+  audience: 'support',
+  input: { adapter: resolveAdapter('ollama') },
+});
+console.log(draft, report.items);
+```
+
+Pass `input: { fixture: markdown }` to replay an existing candidate without credentials. Each review item identifies the fact and quotes available source and draft lines. A reviewer can repair a candidate and call `reviewDraft(source, facts, audience, draft)` again. After a human accepts the passages, `approveDraft(source, facts, audience, draft, reviewer)` returns the approval snapshot to persist. Pass that snapshot to `checkApproval(source, facts, audience, draft, approval)` to check a subsequent revision. The CLI manages the on-disk history for this sequence.

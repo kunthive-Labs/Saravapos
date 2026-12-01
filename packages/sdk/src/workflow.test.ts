@@ -177,6 +177,28 @@ describe('review integrity', () => {
     expect(checkApproval(note, swapped, 'support', draft, approval).ok).toBe(false);
   });
 
+  it('can recheck a historical approval when hard-break matching exposes a conflict', () => {
+    const saved = approveDraft(source, facts, 'support', excerpt, reviewer);
+    const earlier = {
+      ...facts,
+      facts: [
+        {
+          ...fact,
+          conflicts: [
+            {
+              text: excerpt + '  ',
+              status: 'changed' as const,
+              reason: 'Conflicting author annotation.',
+            },
+          ],
+        },
+      ],
+    };
+    const historical = { ...saved, facts: earlier };
+    expect(checkApproval(source, earlier, 'support', excerpt, historical).ok).toBe(false);
+    expect(checkApproval(source, facts, 'support', excerpt, historical).ok).toBe(true);
+  });
+
   it('matches Markdown hard breaks without changing evidence spans or approval identity', () => {
     const formatted = paraphrase + '  ';
     const approval = approveDraft(source, facts, 'support', formatted, reviewer);

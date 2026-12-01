@@ -4,7 +4,12 @@ All notable changes to this project are documented here. The format is loosely b
 
 ## [Unreleased]
 
+## [0.2.0] — in development
+
 ### Added
+
+- Local migration review for engineering, support, and customer drafts. The SDK and CLI pair draft passages with approved source facts, retain approvals and identify passages affected by a policy change.
+- A reproducible migration walkthrough exercises the May write cutover, July read cutoff and existing access tokens. Run `pnpm demo:migration` from the checkout.
 
 - `saravapos doctor` checks Node compatibility, stable CLI metadata, cloud-provider configuration, and Ollama reachability without exposing credentials.
 - Built-artifact smoke tests and release metadata verification now guard package-version drift and stale CLI output.

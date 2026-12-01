@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![npm](https://img.shields.io/npm/v/@saravapos/cli)](https://www.npmjs.com/package/@saravapos/cli)
 
-**Status:** `0.1.0` — first stable release. Schema `0.1` is frozen; changes follow the [versioning policy](./docs/spec.md).
+**Release in preparation:** `0.2.0` adds local review for audience-specific migration drafts. Schema `0.1` is frozen; changes follow the [versioning policy](./docs/spec.md).
 
 ## What is this?
 
@@ -18,6 +18,17 @@ Saravapos closes that gap. You describe a person's worldview — their expertise
 - **Local-first.** Profiles are plain YAML files you own. No accounts, no servers, no telemetry.
 - **Multi-provider.** Bring your own LLM key — Anthropic, OpenAI, or Ollama (local).
 - **CLI + SDK.** Use `saravapos` from the terminal, or `@saravapos/sdk` from a Node app.
+
+## Try the migration review
+
+From a checkout with Node 20+ and the pinned pnpm installed, run:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm demo:migration
+```
+
+Follow one fictional API change from its source note to three approved drafts. The demo shows what goes wrong when a draft says “API v1 shuts down May 1,” then shows which passages need attention when the write cutoff moves to May 8. It runs entirely with local fixtures. See the [walkthrough](./examples/migration/README.md) and [pilot protocol](./docs/migration-pilot.md).
 
 ## Install
 

@@ -1,0 +1,15 @@
+schema_version: '0.1'
+identity:
+  display_name: Integration engineer
+  languages: [en]
+  region: global
+expertise:
+  - domain: API integration and deployment
+    level: expert
+cognitive_style:
+  mode: verbal
+  abstraction_tolerance: high
+  prefers:
+    - Lead with the exact instant a client must change its write endpoint.
+    - Separate read behavior from write behavior.
+    - State whether authentication code needs new tokens.

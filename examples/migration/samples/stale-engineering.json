@@ -1,0 +1,61 @@
+{
+  "ok": false,
+  "items": [
+    {
+      "status": "needs review",
+      "draft": {
+        "line": 1,
+        "text": "For new writes, API v1 is allowed before May 1, 2027 at 00:00 UTC. At that instant and afterward, use API v2."
+      },
+      "reason": "No approved source wording supports this entire passage. Review its scope, conditions, and any added claims."
+    },
+    {
+      "status": "supported",
+      "factId": "read-cutoff",
+      "source": {
+        "line": 9,
+        "text": "Existing records remain readable through API v1 until July 1, 2027 at 00:00 UTC, when v1 reads end."
+      },
+      "draft": {
+        "line": 3,
+        "text": "Existing records can be read through API v1 before July 1, 2027 at 00:00 UTC. At that instant, v1 reads end."
+      },
+      "reason": "Matches author-approved wording for the anchored source passage."
+    },
+    {
+      "status": "supported",
+      "factId": "tokens",
+      "source": {
+        "line": 13,
+        "text": "Existing access tokens work with API v2."
+      },
+      "draft": {
+        "line": 5,
+        "text": "Reuse existing access tokens with API v2."
+      },
+      "reason": "Matches author-approved wording for the anchored source passage."
+    },
+    {
+      "status": "missing",
+      "factId": "write-cutoff",
+      "source": {
+        "line": 5,
+        "text": "New writes can use API v1 before May 8, 2027 at 00:00 UTC and require API v2 from that time onward."
+      },
+      "reason": "Required fact has no supported draft passage."
+    },
+    {
+      "status": "changed",
+      "factId": "write-cutoff",
+      "source": {
+        "line": 5,
+        "text": "New writes can use API v1 before May 8, 2027 at 00:00 UTC and require API v2 from that time onward."
+      },
+      "reason": "Approved fact content changed. Review the earlier wording.",
+      "draft": {
+        "line": 1,
+        "text": "For new writes, API v1 is allowed before May 1, 2027 at 00:00 UTC. At that instant and afterward, use API v2."
+      }
+    }
+  ]
+}

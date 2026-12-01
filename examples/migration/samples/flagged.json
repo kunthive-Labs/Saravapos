@@ -1,0 +1,62 @@
+{
+  "ok": false,
+  "items": [
+    {
+      "status": "supported",
+      "factId": "write-cutoff",
+      "source": {
+        "line": 5,
+        "text": "New writes can use API v1 before May 1, 2027 at 00:00 UTC and require API v2 from that time onward."
+      },
+      "draft": {
+        "line": 1,
+        "text": "If someone needs to write a new record, they can use API v1 before May 1, 2027 at 00:00 UTC. Starting then, they must use API v2."
+      },
+      "reason": "Matches author-approved wording for the anchored source passage."
+    },
+    {
+      "status": "changed",
+      "factId": "read-cutoff",
+      "source": {
+        "line": 9,
+        "text": "Existing records remain readable through API v1 until July 1, 2027 at 00:00 UTC, when v1 reads end."
+      },
+      "draft": {
+        "line": 3,
+        "text": "API v1 shuts down May 1."
+      },
+      "reason": "This also implies reads stop in May. API v1 still permits reads of existing records until the July cutoff."
+    },
+    {
+      "status": "unsupported",
+      "factId": "write-cutoff",
+      "source": {
+        "line": 5,
+        "text": "New writes can use API v1 before May 1, 2027 at 00:00 UTC and require API v2 from that time onward."
+      },
+      "draft": {
+        "line": 5,
+        "text": "All your records will migrate automatically."
+      },
+      "reason": "The source sets API cutoffs and token compatibility. It gives no guarantee that records will migrate automatically."
+    },
+    {
+      "status": "missing",
+      "factId": "read-cutoff",
+      "source": {
+        "line": 9,
+        "text": "Existing records remain readable through API v1 until July 1, 2027 at 00:00 UTC, when v1 reads end."
+      },
+      "reason": "Required fact has no supported draft passage."
+    },
+    {
+      "status": "missing",
+      "factId": "tokens",
+      "source": {
+        "line": 13,
+        "text": "Existing access tokens work with API v2."
+      },
+      "reason": "Required fact has no supported draft passage."
+    }
+  ]
+}

@@ -25,6 +25,7 @@ describe('createProgram', () => {
       'init',
       'list-providers',
       'doctor',
+      'workflow',
       'version',
     ]);
   });

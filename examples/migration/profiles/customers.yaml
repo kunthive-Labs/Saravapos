@@ -1,0 +1,17 @@
+schema_version: '0.1'
+identity:
+  display_name: Customer using an API integration
+  languages: [en]
+  region: global
+expertise:
+  - domain: Managing records with an integration
+    level: intermediate
+  - domain: API versioning
+    level: novice
+cognitive_style:
+  mode: verbal
+  abstraction_tolerance: low
+  prefers:
+    - Start with whether my current access tokens work.
+    - Tell me when I need to switch to create records.
+    - Explain how long I can view existing records.

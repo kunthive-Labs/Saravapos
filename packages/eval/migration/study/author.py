@@ -6,7 +6,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from study import DATA, PHASES, digest, policy, read, save, signed
+from study import DATA, PHASES, digest, enrollment, policy, read, save, signed
 
 CLI = Path(__file__).resolve().parents[3] / "cli" / "dist" / "cli.js"
 
@@ -50,16 +50,24 @@ def timed(prompt, finish):
             start = time.monotonic()
             paused += start - now
         elif command == "done":
+            elapsed += time.monotonic() - start
             try:
                 finish()
             except (ValueError, RuntimeError, OSError) as exc:
                 print(exc)
+                start = time.monotonic()
                 continue
-            return elapsed + time.monotonic() - start, paused
+            return elapsed, paused
 
 
 def run(directory, phase):
     task = read(directory / "task.json")
+    root = directory.parents[2]
+    assignments = read(root / "facilitator.json")["assignments"]
+    _, status = enrollment(root, assignments)
+    participant = directory.parent.name
+    if status.get(participant) != "enrolled":
+        raise ValueError("Confirm consent and enroll the author before starting a timed session.")
     folder = directory / phase
     record = folder / "signoff.json"
     if record.exists():

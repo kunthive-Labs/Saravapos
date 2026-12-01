@@ -14,12 +14,25 @@ import study
 
 
 class StudyRehearsal(unittest.TestCase):
+    def test_author_time_excludes_machine_checks_and_pauses(self):
+        def finish():
+            if not calls:
+                calls.append(True)
+                raise ValueError("repair required")
+        calls = []
+        with patch("builtins.input", side_effect=["", "p", "", "done", "done"]), \
+             patch.object(author.time, "monotonic", side_effect=[0, 5, 24, 30, 100, 105]), \
+             redirect_stdout(io.StringIO()):
+            self.assertEqual(author.timed("review", finish), (16, 19))
+
     def test_full_block(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "session"
             study.setup(root, 21)
             assignments = study.read(root / "facilitator.json")["assignments"]
             roster = list(csv.DictReader(io.StringIO((root / "roster.csv").read_text())))
+            with self.assertRaisesRegex(ValueError, "enroll the author"):
+                author.run(root / "authors" / "A01" / "A01-01", "initial")
             for entry in roster:
                 entry["status"] = "enrolled"
             study.csv_write(root / "roster.csv", roster[0].keys(), roster)
@@ -67,6 +80,15 @@ class StudyRehearsal(unittest.TestCase):
                 self.assertEqual((g["correct"], g["answered"], g["assigned"]), (6, 6, 18))
                 self.assertEqual(g["medianInitialMinutes"], 3)
             self.assertEqual(sum(g["completedUpdates"] for g in groups), 1)
+            # A withdrawn participant's existing responses require explicit retention consent.
+            person = next(r for r in roster if r["participant"].startswith("R"))
+            for status, expected in [("withdrawn", 48), ("withdrawn-retain", 54)]:
+                person["status"] = status
+                study.csv_write(root / "roster.csv", roster[0].keys(), roster)
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    study.summarize(root)
+                self.assertEqual(sum(g["answered"] for g in json.loads(out.getvalue())["groups"]), expected)
             task = root / "authors" / first["participant"] / first["task"]
             (task / "initial" / "final.md").write_text("edited after signoff")
             with self.assertRaises(ValueError):

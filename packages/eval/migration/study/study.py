@@ -51,7 +51,7 @@ def policy(note, audience, update=False):
 def setup(root, seed):
     notes = read(DATA / "cases-02.json")
     rng = random.Random(seed)
-    root.mkdir()  # Preserve an existing session.
+    root.mkdir(mode=0o700)  # Preserve an existing session.
     assignments = []
     for role in ROLES:
         for kind in ("authors", "readers"):
@@ -105,14 +105,29 @@ def signed(directory, phase):
     return final
 
 
+def enrollment(root, assignments):
+    with (root / "roster.csv").open(newline="", encoding="utf-8") as stream:
+        roster = list(csv.DictReader(stream))
+    expected = {(a["participant"],a["role"]) for a in assignments}
+    if len(roster) != len(expected) or {(r["participant"],r["role"]) for r in roster} != expected:
+        raise ValueError("Roster does not match the assignment block")
+    status = {r["participant"]:r["status"] for r in roster}
+    if any(s not in ("unassigned","enrolled","withdrawn","withdrawn-retain") for s in status.values()):
+        raise ValueError("Unknown enrollment status")
+    return roster, status
+
+
 def readers(root):
     assignments = read(root / "facilitator.json")["assignments"]
+    _, status = enrollment(root, assignments)
     by_cell = {(a["role"], a["method"], a["note"]): a for a in assignments if a["kind"] == "authors"}
     packets = []
     for a in assignments:
         if a["kind"] != "readers":
             continue
         author = by_cell[a["role"], a["method"], a["note"]]
+        if status[author["participant"]] not in ("enrolled", "withdrawn-retain"):
+            raise ValueError("Author session lacks consent to use the signed text: " + author["participant"])
         directory = root / "authors" / author["participant"] / author["task"]
         final = signed(directory, "initial")
         content = [final.read_text(), "## Decisions"]
@@ -134,18 +149,11 @@ def readers(root):
 
 def summarize(root):
     assignments = read(root / "facilitator.json")["assignments"]
-    with (root / "roster.csv").open(newline="", encoding="utf-8") as stream:
-        roster = list(csv.DictReader(stream))
-    expected = {(a["participant"],a["role"]) for a in assignments}
-    if len(roster) != len(expected) or {(r["participant"],r["role"]) for r in roster} != expected:
-        raise ValueError("Roster does not match the assignment block")
-    status = {r["participant"]:r["status"] for r in roster}
-    if any(s not in ("unassigned","enrolled","withdrawn") for s in status.values()):
-        raise ValueError("Unknown enrollment status")
+    roster, status = enrollment(root, assignments)
     cells = defaultdict(lambda: dict(correct=0, answered=0, assigned=0, initial=[], update=[]))
     observations = []
     for a in assignments:
-        if status[a["participant"]] == "unassigned":
+        if status[a["participant"]] in ("unassigned", "withdrawn"):
             continue
         cell = cells[a["role"], a["method"]]
         folder = root / a["kind"] / a["participant"]

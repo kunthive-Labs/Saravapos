@@ -18,8 +18,17 @@ The command builds the CLI, replays checked-in candidates and uses scripted appr
 | 0:45 | [Engineering](../examples/migration/drafts/engineering.md), [support](../examples/migration/drafts/support.md) and [customer](../examples/migration/drafts/customers.md) drafts | Read only the first line of each. The same policy leads with the write cutover, the read question or token reuse, depending on the audience.                                                         |
 | 1:30 | [Flagged support draft](../examples/migration/drafts/flagged.md) and its [evidence report](../examples/migration/samples/flagged.json)                                          | Point to draft line 3 and source line 9. The shutdown claim implies reads end in May. The report also locates an unsupported promise of automatic migration and identifies the missing token detail. |
 | 2:45 | [Confirmed May 8 update](../examples/migration/update/write-cutoff.json) and [stale engineering report](../examples/migration/samples/stale-engineering.json)                   | Ask the May 6 questions again. A new v1 write is now allowed that day. The July read cutoff and token guidance still hold. All three previously approved drafts have old write wording to review.    |
-| 4:00 | Final CLI line and the run directory                                                                                                                                            | Show “All three revised drafts passed their release check.” Open initial/engineering.md and revised/engineering.md side by side. The history directory preserves both sign-offs.                     |
+| 4:00 | [Engineering revision](#engineering-revision) or the final CLI line and run directory                                                                                           | Show “All three revised drafts passed their release check.” Open initial/engineering.md and revised/engineering.md side by side. The history directory preserves both sign-offs.                     |
 | 4:45 | [Pilot invitation](https://github.com/kunthive-Labs/Saravapos/issues/7)                                                                                                         | Close with the question the software cannot answer on its own: do intended readers make better decisions, and how much author time does review take?                                                 |
+
+### Engineering revision
+
+The demo produced these opening lines for the engineering draft. All three audiences passed the release check after scripted reapproval.
+
+| Revision | Write policy shown to engineers                                                                               |
+| -------- | ------------------------------------------------------------------------------------------------------------- |
+| Initial  | For new writes, API v1 is allowed before May 1, 2027 at 00:00 UTC. At that instant and afterward, use API v2. |
+| Revised  | For new writes, API v1 is allowed before May 8, 2027 at 00:00 UTC. At that instant and afterward, use API v2. |
 
 ## What shipped on main
 
@@ -33,7 +42,7 @@ The command builds the CLI, replays checked-in candidates and uses scripted appr
 
 ## Evidence to cite if asked
 
-Both experiments used the same local Qwen3 8B model for the current translator, a strong direct prompt and the review workflow. One scorer assessed which decisions each first draft supported. The denominator below counts decision scenarios across all audience drafts for one method.
+Both experiments used the same local Qwen3 8B model for the current translator, a strong direct prompt and the review workflow. One AI assistant assessed which decisions each first draft supported. The denominator below counts decision scenarios across all audience drafts for one method.
 
 | Held-out run              | Generated drafts across methods | Translator | Direct prompt | Workflow |
 | ------------------------- | ------------------------------: | ---------: | ------------: | -------: |

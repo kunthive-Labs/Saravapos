@@ -70,6 +70,9 @@ jobs:
       - run: node scripts/verify-release.mjs
       - run: node scripts/smoke-cli.mjs
       - run: node scripts/migration-demo.mjs
+      - run: node packages/eval/migration/probes.mjs
+      - run: node packages/eval/migration/replay.mjs packages/eval/migration/run-01
+      - run: node packages/eval/migration/summarize.mjs packages/eval/migration/run-01 packages/eval/migration/scores.json
       - name: Upload coverage artifact
         if: always()
         uses: actions/upload-artifact@v4

@@ -55,6 +55,7 @@ for (const note of cases) {
     const lines = facts.map((f) => f.excerpt);
     lines[index] = text;
     const result = reviewDraft(source, manifest, 'support', lines.filter(Boolean).join('\n'));
+    if (kind !== 'supported paraphrase') assert(!result.ok, 'Missed seeded error: ' + kind);
     process.stdout.write(
       JSON.stringify({
         note: note.id,
